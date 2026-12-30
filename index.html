@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Astro Training: 31 December 2026</title>
+<meta name="description" content="Astro Training for 31 December 2026: a simple step-by-step training page for Sri Mandir astrologers in English, Hindi, Telugu and Kannada. Astrologers pick a language, enter their name and mark attendance, watch a welcome video, open the three big puja days of early January 2027, share their pitch ideas, read a cheat sheet, take a 3-question quiz and raise issues. Terracotta and cream design with a progress bar and Back and Next buttons at the bottom.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Mukta:wght@400;600;700&family=Noto+Sans+Telugu:wght@400;600&family=Noto+Sans+Kannada:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf6ee,#1c1512);--card:light-dark(#ffffff,#2a201b);--ink:light-dark(#3a2a20,#f3e9de);--mute:light-dark(#7a6656,#c4b2a2);--terra:#b5532f;--terra2:light-dark(#9e4526,#e08a62);--sage:light-dark(#5b7550,#9fbf92);--sageL:light-dark(#eaf0e5,#25301f);--tan:light-dark(#f1e4d3,#3a2c22);--line:light-dark(#e5d6c3,#4a3a2f);--link:light-dark(#1f6fb2,#7fb8ec)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 Mukta,"Noto Sans Telugu","Noto Sans Kannada",system-ui,sans-serif;overflow-x:clip;padding-bottom:120px}
+h1,h2,h3,h4{font-family:Lora,Mukta,"Noto Sans Telugu","Noto Sans Kannada",Georgia,serif;line-height:1.15;margin:0}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px}
+section{padding:28px 0}
+.step{display:flex;gap:12px;align-items:center;margin-bottom:8px}
+.num{flex:none;width:42px;height:42px;border-radius:50%;background:var(--terra);color:#fff;display:grid;place-items:center;font-weight:700;font-size:20px}
+h2{font-size:28px;color:var(--terra2)}
+.sub{color:var(--mute);margin:4px 0 18px}
+button,.btn{font:600 17px Mukta,"Noto Sans Telugu","Noto Sans Kannada",sans-serif;background:var(--terra);color:#fff;border:0;border-radius:12px;padding:12px 22px;min-height:48px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.ghost{background:transparent;color:var(--terra2);border:2px solid var(--terra)}
+input,select,textarea{font:17px Mukta,"Noto Sans Telugu","Noto Sans Kannada",sans-serif;width:100%;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+:focus-visible{outline:3px solid var(--sage);outline-offset:2px}
+label{font-weight:700;display:block;margin:14px 0 6px}
+.note{font-size:15px;color:var(--mute)}
+.ok{display:none;margin-top:12px;background:var(--sageL);border:2px solid var(--sage);border-radius:12px;padding:12px 16px;font-weight:600}
+main section.off{display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--terra);color:#fff;padding:20px 0 26px}
+header img{height:30px;display:block;margin-bottom:18px}
+header h1{font-size:clamp(34px,6vw,48px)}
+.hdate{font-size:19px;font-weight:600;margin-top:4px;opacity:.95}
+.agenda{margin-top:16px;background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.45);border-radius:14px;padding:12px 16px}
+.agenda small{display:block;font-size:14px;font-weight:700;opacity:.85}
+.agenda b{display:block;font:700 clamp(22px,4vw,28px)/1.25 Lora,Mukta,"Noto Sans Telugu","Noto Sans Kannada",serif;margin:2px 0 4px}
+.langs{margin-top:16px}
+.langs p{margin:0 0 8px;font-weight:700}
+.lrow{display:flex;gap:8px;flex-wrap:wrap}
+.lrow button{background:#fff;color:var(--terra);border:2px solid #fff;min-width:96px}
+.lrow button[aria-pressed=true]{background:#3a2a20;color:#fff;border-color:#3a2a20}
+</style>
+<header>
+  <div class="wrap">
+    <img src="data:image/png;base64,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" alt="Sri Mandir">
+    <h1>Astro Training</h1>
+    <div class="hdate" data-t="date"></div>
+    <div class="agenda"><small data-t="agendaL"></small><b data-t="agendaT"></b><span data-t="agendaS"></span></div>
+    <div class="langs"><p data-t="langL"></p>
+      <div class="lrow" role="group" aria-label="Language">
+        <button type="button" data-lang="en">English</button>
+        <button type="button" data-lang="hi">हिन्दी</button>
+        <button type="button" data-lang="te">తెలుగు</button>
+        <button type="button" data-lang="kn">ಕನ್ನಡ</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<style>
+.att{display:flex;align-items:center;gap:14px;border:2px solid var(--line);border-radius:12px;padding:12px 16px;min-height:56px;cursor:pointer;background:var(--card);margin:14px 0 0;font-size:18px}
+.att input{width:28px;height:28px;accent-color:var(--terra);flex:none;margin:0}
+.att:has(input:checked){border-color:var(--sage);background:var(--sageL)}
+.hello{background:var(--sageL);border:2px solid var(--sage);border-radius:12px;padding:12px 16px;margin-top:14px;display:none;font-weight:600}
+.vwrap{max-width:720px;margin-top:10px;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.vwrap{position:relative}
+.endcard{position:absolute;inset:0;background:rgba(58,42,32,.88);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:16px}
+.endcard[hidden]{display:none}
+.endcard p{margin:0;font-size:clamp(17px,4vw,22px);font-weight:700}
+.endcard .ghost{color:#fff;border-color:#fff;min-height:40px;padding:6px 16px;font-size:15px}
+.vwrap video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+.video{aspect-ratio:16/9;max-width:640px;border:2.5px dashed var(--terra);border-radius:16px;background:var(--tan);display:grid;place-items:center;text-align:center;padding:20px;margin-top:10px}
+.play{width:70px;height:70px;border-radius:50%;background:var(--terra);display:grid;place-items:center;margin:0 auto 10px}
+.play::after{content:"";border-left:22px solid #fff;border-top:14px solid transparent;border-bottom:14px solid transparent;margin-left:6px}
+</style>
+<section id="s1">
+  <div class="step"><span class="num">1</span><h2 data-t="s1t"></h2></div>
+  <p class="sub" data-t="s1s"></p>
+  <form id="whoForm">
+    <label for="aname" data-t="nameL"></label>
+    <input id="aname" required autocomplete="name">
+    <label class="att" for="attend"><input type="checkbox" id="attend"> <span data-t="attL"></span></label>
+  </form>
+  <div class="hello" id="hello"></div>
+  <h3 style="font-size:22px;color:var(--terra2);margin:28px 0 2px" data-t="welT"></h3>
+  <p class="sub" style="margin-top:0" data-t="welS"></p>
+  <div class="vwrap"><video id="introVid" src="media/welcome.mp4" poster="media/poster.jpg" controls playsinline preload="metadata" controlslist="nodownload noplaybackrate noremoteplayback" disablepictureinpicture></video><div class="endcard" id="endCard" hidden><p>🙏 <span data-t="endT"></span></p><button type="button" id="endNext" data-t="endB"></button><button type="button" class="ghost" id="endReplay" data-t="replay"></button></div></div>
+</section>
+
+<style>
+.day{background:var(--card);border:2px solid var(--line);border-radius:16px;margin-bottom:14px;overflow:hidden}
+.day>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 16px}
+.day>summary::-webkit-details-marker{display:none}
+.date{background:var(--terra);color:#fff;border-radius:12px;width:70px;text-align:center;padding:8px 0;line-height:1.1}
+.date b{display:block;font:700 28px Lora,serif}.date span{font-size:13px;font-weight:700}
+.day h3{font-size:20px;color:var(--terra2)}
+.tapme{font-size:14px;color:var(--mute)}
+.chev{width:38px;height:38px;border-radius:50%;background:var(--tan);display:grid;place-items:center;color:var(--terra2);font-weight:700;font-size:20px;transition:transform .25s}
+.day[open] .chev{transform:rotate(90deg)}
+.seen{color:var(--sage);font-weight:700}
+.why{background:var(--sageL);padding:12px 16px;border-top:2px solid var(--sage);border-bottom:2px solid var(--sage)}
+.pujas{padding:12px 16px;display:grid;gap:12px}
+.puja{border:2px solid var(--line);border-radius:12px;padding:14px;background:var(--bg)}
+.puja h4{margin:0;font:700 17px Mukta,sans-serif;color:var(--terra2)}
+.temple{color:var(--mute);font-size:15px;margin:2px 0 6px}
+.vid{color:var(--link);font-weight:700;text-decoration:underline}
+.vid.none{color:var(--mute);text-decoration:none;font-weight:400;font-style:italic}
+.facts{display:grid;gap:8px;margin-top:10px}
+.fact{display:grid;grid-template-columns:34px minmax(0,1fr);gap:8px;align-items:start}
+.fact i{font-style:normal;font-size:22px;line-height:1.3}
+.fact b{display:block;font-size:14px;color:var(--sage)}
+.fact p{margin:0}
+.myidea{margin:4px 16px 16px;border:2.5px dashed var(--terra);border-radius:14px;padding:14px;background:var(--tan)}
+.myidea h4{margin:0;font:700 20px Lora,Mukta,"Noto Sans Telugu","Noto Sans Kannada",serif;color:var(--terra2)}
+.hint{font-size:15px;color:var(--mute);margin:0 0 6px}
+.ex{background:var(--card);border-left:4px solid var(--sage);border-radius:8px;padding:10px 12px;font-size:16px;margin:4px 0 8px}
+.myidea textarea{min-height:76px}
+.mic{display:none;background:var(--sage);margin:2px 0 8px;min-height:52px;font-size:17px}
+body.hasmic .mic{display:inline-flex}
+.mic.rec{background:#c0392b;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{opacity:.75}}
+.michint .hm{display:none}body.hasmic .michint .hm{display:inline}body.hasmic .michint .ht{display:none}
+.michint{display:block;font-size:15px;color:var(--ink);background:var(--card);border-radius:8px;padding:6px 10px;margin:0 0 6px}
+</style>
+<section id="s2" class="off">
+  <div class="step"><span class="num">2</span><h2 data-t="s2t"></h2></div>
+  <p class="sub" data-t="s2s"></p>
+  <div id="days"></div>
+  <p class="note" id="daysDone"></p>
+</section>
+
+<style>
+.crow{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.crow h3{font-size:19px;color:var(--terra2);margin-bottom:6px}
+.crow ul{margin:0;padding-left:20px}
+.crow li{margin:3px 0}
+.crow q{display:block;margin-top:8px;font-style:italic;color:var(--mute)}
+.tip{background:var(--tan);border:2px solid var(--terra);border-radius:12px;padding:12px 16px;font-weight:600}
+</style>
+<section id="s3" class="off">
+  <div class="step"><span class="num">3</span><h2 data-t="s3t"></h2></div>
+  <p class="sub" data-t="s3s"></p>
+  <div id="cheat"></div>
+  <div class="tip" data-t="tip"></div>
+</section>
+
+<style>
+.q{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.q p{margin:0 0 8px;font-weight:700}
+.opt{display:flex;gap:12px;align-items:center;border:2px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:8px;cursor:pointer;font-weight:500;min-height:52px}
+.opt input{width:22px;height:22px;flex:none;margin:0}
+.opt.right{border-color:var(--sage);background:var(--sageL)}
+.opt.wrong{border-color:var(--terra);background:var(--tan)}
+.score{display:none;background:var(--sageL);border:2px solid var(--sage);border-radius:14px;padding:14px 16px;margin-top:10px;font-size:19px}
+.score b{font:700 30px Lora,serif;color:var(--sage)}
+</style>
+<section id="s4" class="off">
+  <div class="step"><span class="num">4</span><h2 data-t="s4t"></h2></div>
+  <p class="sub" data-t="s4s"></p>
+  <form id="quizForm"><div id="quiz"></div><button type="submit" id="quizBtn" data-t="submit"></button></form>
+  <div class="score" id="score"></div>
+</section>
+
+<style>
+.pair{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:12px}
+.pair select{text-overflow:ellipsis}
+#issueFields.off{display:none}
+.noiss{margin-bottom:6px}
+.err{display:none;margin-top:12px;background:var(--tan);border:2px solid var(--terra);border-radius:12px;padding:12px 16px}
+</style>
+<section id="s5" class="off">
+  <div class="step"><span class="num">5</span><h2 data-t="s5t"></h2></div>
+  <p class="sub" data-t="s5s"></p>
+  <form id="issueForm">
+    <label class="att noiss" for="noiss"><input type="checkbox" id="noiss"> <span data-t="noIssue"></span></label>
+    <div id="issueFields">
+    <div class="pair"><div><label for="isev" data-t="sevL"></label><select id="isev"></select></div><div><label for="icat" data-t="catL"></label><select id="icat"></select></div></div>
+    <p class="note" data-t="catNote"></p>
+    <label for="idesc" data-t="descL"></label><textarea id="idesc" rows="3"></textarea>
+    </div>
+    <label for="isugg" data-t="sugL"></label><textarea id="isugg" rows="3"></textarea>
+    <div style="margin-top:14px"><button type="submit" id="issueBtn" data-t="send"></button></div>
+  </form>
+  <div class="ok" id="issueOk"></div>
+  <div class="err" id="saveErr"></div>
+</section>
+
+
+
+</main>
+
+<style>
+.stepbar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-top:2px solid var(--line);box-shadow:0 -2px 10px rgba(0,0,0,.08)}
+.stepbar .wrap{display:flex;align-items:center;gap:10px;padding-top:10px;padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+.pbox{flex:1;min-width:0;text-align:center}
+.dots{display:flex;justify-content:center;gap:6px;margin-bottom:4px}
+.dots i{width:30px;height:8px;border-radius:99px;background:var(--tan)}
+.dots i.on{background:var(--terra)}
+.dots i.now{background:var(--terra2);outline:2px solid var(--terra);outline-offset:1px}
+.progl{font-size:15px;color:var(--mute);font-weight:600}
+.navb{flex:none;min-width:100px}
+#stepNote{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:100px;z-index:21;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-size:16px;max-width:90vw;text-align:center;font-weight:600}
+@media(max-width:520px){.stepbar .wrap{gap:6px;padding-left:10px;padding-right:10px}.navb{min-width:0;padding:10px 12px;font-size:15px;max-width:34vw;white-space:normal;line-height:1.2}.dots i{width:14px}.progl{font-size:13px}}
+</style>
+<style>
+@media(max-width:600px){
+ body{font-size:17px}
+ .wrap{padding:0 14px}
+ section{padding:18px 0}
+ h2{font-size:23px}
+ .num{width:36px;height:36px;font-size:18px}
+ .sub{margin-bottom:12px}
+ header{padding:14px 0 16px}
+ header img{height:24px;margin-bottom:10px}
+ header h1{font-size:30px}
+ .hdate{font-size:16px}
+ .agenda{margin-top:10px;padding:10px 12px}
+ .agenda b{font-size:20px}
+ .agenda span{font-size:15px;line-height:1.45;display:block}
+ .langs{margin-top:12px}
+ .langs p{font-size:15px;margin-bottom:6px}
+ .lrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+ .lrow button{min-width:0;padding:8px 4px;font-size:15px;min-height:44px}
+ .day>summary{gap:10px;padding:12px}
+ .date{width:56px;padding:6px 0}.date b{font-size:22px}.date span{font-size:11px}
+ .day h3{font-size:17px}
+ .chev{width:32px;height:32px}
+ .why{padding:10px 12px;font-size:16px}
+ .pujas{padding:10px;gap:10px}
+ .puja{padding:12px}
+ .puja h4{font-size:16px}
+ .fact p{font-size:16px}
+ .myidea{margin:4px 10px 12px;padding:12px}
+ .ex{font-size:15px}
+ .mic{width:100%}
+ .crow{padding:12px}
+ .opt{padding:10px 12px}
+ .pair{gap:8px}
+ .pair label{font-size:15px}
+ .pair select{font-size:15px;padding:10px 8px}
+ .video{padding:12px}
+ #issueBtn{width:100%}
+ .endcard{gap:6px;padding:10px}
+ .endcard p{font-size:16px}
+ .endcard button{min-height:40px;padding:8px 14px;font-size:15px}
+}
+</style>
+<style>
+#celebrate{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;background:rgba(58,42,32,.55);overflow:hidden}
+#celebrate.on{display:flex}
+.cbox{position:relative;z-index:2;background:var(--terra);color:#fff;border-radius:22px;padding:26px 22px 20px;max-width:440px;width:calc(100% - 32px);text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.35);animation:pop .6s cubic-bezier(.2,1.4,.4,1)}
+.cbox img{height:34px;margin:0 auto 12px;display:block}
+.cbox .big{font-size:56px;line-height:1;margin-bottom:6px}
+.cbox h2{color:#fff;font-size:clamp(26px,6vw,34px);margin-bottom:8px}
+.cbox p{margin:0 0 16px;font-size:17px;opacity:.95}
+.cbox button{background:#fff;color:var(--terra);width:100%}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+.fly{position:absolute;z-index:1;pointer-events:none;will-change:transform}
+.bal{bottom:-80px;animation:rise linear infinite}
+.flw{top:-60px;animation:fall linear infinite}
+@keyframes rise{to{transform:translate(var(--dx),-120vh) rotate(var(--r))}}
+@keyframes fall{to{transform:translate(var(--dx),120vh) rotate(var(--r))}}
+@media (prefers-reduced-motion:reduce){.fly{display:none}}
+</style>
+<div id="celebrate" role="dialog" aria-modal="true" aria-labelledby="hnyT">
+  <div class="cbox"><img src="data:image/png;base64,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" alt="Sri Mandir"><div class="big">🎉</div><h2 id="hnyT" data-t="hny"></h2><p data-t="hnySub"></p><button type="button" id="celebClose" data-t="closeL"></button></div>
+</div>
+<div id="stepNote" role="status"></div>
+<div class="stepbar" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progwrap">
+  <div class="wrap"><button type="button" class="navb ghost" id="backBtn"></button><div class="pbox"><div class="dots" id="dots"></div><div class="progl" id="progtxt"></div></div><button type="button" class="navb" id="nextBtn"></button></div>
+</div>
+
+<script>
+{
+const INTRO_VIDEO_URL = ""; // paste the intro video link here when ready
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const V = id => id ? "https://drive.google.com/file/d/" + id + "/view" : "";
+
+const UI = {
+en:{noIssue:"I have no problem. Everything is going smoothly 😊",hny:"Happy New Year 2027!",hnySub:"Thank you for completing today's training. Wishing you and your family a blessed year ahead!",closeL:"Close",endT:"Great, you have watched the welcome video!",endB:"Next: the 3 big days →",replay:"↺ Watch again",typeHint:"Type your answer in the box. Short words are fine.",mic:"🎤 Speak (optional)",stop:"⏹ Tap to stop",micHint:"Speak 🎤 or type ⌨️, both are fine. If the mic does not work on your phone, just type in the box.",date:"Thursday, 31 December 2026",agendaL:"Agenda",agendaT:"Begin 2027 with the right pujas",agendaS:"3 big puja days of January: whom to suggest, and why. About 15 minutes.",langL:"Choose your language",
+ s1t:"Your name",s1s:"Write your name as on Sri Mandir and tick attendance.",nameL:"Your name on Sri Mandir",nameP:"e.g. Acharya Ruchi",attL:"Mark my attendance",hello:"Namaste Astrologer {n}! Your attendance is marked.",welT:"Welcome video",welS:"Watch this short welcome video (3 minutes).",vidSoon:"Video coming soon",
+ s2t:"3 big days and their pujas",s2s:"Tap each day to open it. Read the pujas, then write your idea.",tap:"Tap to open",seenL:"✓ Done",whyDay:"Why this day:",watch:"▶ Watch video",soon:"Video coming soon",wW:"Why it works",wS:"Suggest to",wB:"Benefit",
+ ideaT:"💡 Your idea",ideaQ1:"1. Which user will you suggest this to?",ideaQ2:"2. What will you say on the call?",ideaP1:"Write here",ideaP2:"Write your line here",exL:"Example:",save:"Save",saved:"Saved. Thank you!",saveFail:"Could not save. Please tell your RM.",writeFirst:"Please write something first.",
+ daysOpen:"Opened {n} of 3 days",daysDone:"✓ All 3 days done. Tap Next.",
+ s3t:"Cheat sheet",s3s:"Keep this handy during calls.",ifHas:"If the user has →",sayThis:"Say this:",tip:"Before every call: check the user journey page, and share the puja link during the call.",
+ s4t:"Quick quiz",s4s:"3 questions. Tap one answer each.",submit:"Submit",submitted:"Submitted",answerAll:"Please answer all 3 questions.",sGood:"Excellent!",sOk:"Good! The correct answers are in green.",sLow:"See the correct answers in green.",
+ s5t:"Need help?",s5s:"Tell us your problem or your idea.",sevL:"How serious?",sev:["Choose","High","Medium","Low"],catL:"What is it about?",catNote:"For time slot or schedule changes, please use the slot-change process.",descL:"Your problem",descP:"What happened?",sugL:"Your suggestion (optional)",sugP:"Your idea",send:"Send",sent:"Thank you! The team will contact you.",needFill:"Please write your problem or suggestion.",needSevCat:"Please choose how serious, and what it is about.",
+ cats:["Payments and payouts","Dashboard or portal access","Revenue numbers look wrong","App or website problem","Bookings, user journey page, remedy links","Consultations are low","Other"],catChoose:"Choose",
+ back:"← Back",next:"Next →",start:"Start →",finish:"Finish ✓",step:"Step {c} of 5",done:"Training complete. Thank you!",blkName:"Please write your name.",blkAtt:"Please tick “Mark my attendance”.",blkDays:"Please open all 3 days.",blkQuiz:"Please submit the quiz.",finishMsg:"🙏 Training complete. Thank you, and all the best for the New Year calls!"},
+hi:{noIssue:"मुझे कोई समस्या नहीं है। सब कुछ बढ़िया चल रहा है 😊",hny:"नव वर्ष 2027 की हार्दिक शुभकामनाएँ!",hnySub:"आज की ट्रेनिंग पूरी करने के लिए धन्यवाद। आपको और आपके परिवार को आने वाला साल मंगलमय हो!",closeL:"बंद करें",endT:"बढ़िया, आपने स्वागत वीडियो देख लिया!",endB:"आगे: 3 बड़े दिन →",replay:"↺ फिर से देखें",typeHint:"अपना जवाब बॉक्स में टाइप करें। छोटे शब्द भी चलेंगे।",mic:"🎤 बोलें (वैकल्पिक)",stop:"⏹ रोकने के लिए टैप करें",micHint:"बोलें 🎤 या टाइप करें ⌨️, दोनों ठीक हैं। अगर आपके फ़ोन पर माइक काम न करे, तो बस बॉक्स में टाइप करें।",date:"गुरुवार, 31 दिसंबर 2026",agendaL:"एजेंडा",agendaT:"2027 की शुरुआत सही पूजाओं से",agendaS:"जनवरी के 3 बड़े पूजा दिन: किसे सुझाएँ और क्यों। लगभग 15 मिनट।",langL:"अपनी भाषा चुनें",
+ s1t:"आपका नाम",s1s:"श्री मंदिर पर जो नाम है वही लिखें और हाज़िरी पर टिक करें।",nameL:"श्री मंदिर पर आपका नाम",nameP:"जैसे: आचार्य रुचि",attL:"मेरी हाज़िरी लगाएँ",hello:"नमस्ते ज्योतिषी {n} जी! आपकी हाज़िरी लग गई है।",welT:"स्वागत वीडियो",welS:"यह छोटा स्वागत वीडियो देखें (3 मिनट)।",vidSoon:"वीडियो जल्द आएगा",
+ s2t:"3 बड़े दिन और उनकी पूजाएँ",s2s:"हर दिन पर टैप करके खोलें। पूजाएँ पढ़ें, फिर अपना आइडिया लिखें।",tap:"खोलने के लिए टैप करें",seenL:"✓ हो गया",whyDay:"यह दिन क्यों खास है:",watch:"▶ वीडियो देखें",soon:"वीडियो जल्द आएगा",wW:"यह क्यों काम करती है",wS:"किसे सुझाएँ",wB:"लाभ",
+ ideaT:"💡 आपका आइडिया",ideaQ1:"1. आप यह पूजा किस यूज़र को सुझाएँगे?",ideaQ2:"2. कॉल पर आप क्या बोलेंगे?",ideaP1:"यहाँ लिखें",ideaP2:"अपनी लाइन यहाँ लिखें",exL:"उदाहरण:",save:"सेव करें",saved:"सेव हो गया। धन्यवाद!",saveFail:"सेव नहीं हुआ। कृपया अपने RM को बताएँ।",writeFirst:"कृपया पहले कुछ लिखें।",
+ daysOpen:"3 में से {n} दिन खोले",daysDone:"✓ तीनों दिन हो गए। आगे बढ़ें दबाएँ।",
+ s3t:"चीट शीट",s3s:"कॉल के समय इसे पास रखें।",ifHas:"अगर यूज़र को है →",sayThis:"ऐसे बोलें:",tip:"हर कॉल से पहले: यूज़र जर्नी पेज देखें, और कॉल के दौरान ही पूजा का लिंक भेजें।",
+ s4t:"छोटा क्विज़",s4s:"3 सवाल। हर सवाल का एक जवाब चुनें।",submit:"जमा करें",submitted:"जमा हो गया",answerAll:"कृपया तीनों सवालों के जवाब दें।",sGood:"बहुत बढ़िया!",sOk:"अच्छा! सही जवाब हरे रंग में हैं।",sLow:"सही जवाब हरे रंग में देखें।",
+ s5t:"मदद चाहिए?",s5s:"अपनी समस्या या सुझाव बताएँ।",sevL:"समस्या कितनी गंभीर है?",sev:["चुनें","ज़्यादा","मध्यम","कम"],catL:"किस बारे में है?",catNote:"टाइम स्लॉट या शेड्यूल बदलने के लिए स्लॉट-चेंज प्रक्रिया का उपयोग करें।",descL:"आपकी समस्या",descP:"क्या हुआ?",sugL:"आपका सुझाव (वैकल्पिक)",sugP:"आपका आइडिया",send:"भेजें",sent:"धन्यवाद! टीम आपसे संपर्क करेगी।",needFill:"कृपया अपनी समस्या या सुझाव लिखें।",needSevCat:"कृपया गंभीरता और विषय चुनें।",
+ cats:["पेमेंट और भुगतान","डैशबोर्ड या पोर्टल नहीं खुल रहा","रेवेन्यू के आँकड़े गलत दिख रहे हैं","ऐप या वेबसाइट की समस्या","बुकिंग, यूज़र जर्नी पेज, रेमेडी लिंक","कंसल्टेशन कम आ रहे हैं","अन्य"],catChoose:"चुनें",
+ back:"← पीछे",next:"आगे →",start:"शुरू करें →",finish:"पूरा करें ✓",step:"चरण {c} / 5",done:"ट्रेनिंग पूरी हुई। धन्यवाद!",blkName:"कृपया अपना नाम लिखें।",blkAtt:"कृपया “मेरी हाज़िरी लगाएँ” पर टिक करें।",blkDays:"कृपया तीनों दिन खोलें।",blkQuiz:"कृपया क्विज़ जमा करें।",finishMsg:"🙏 ट्रेनिंग पूरी हुई। धन्यवाद, नए साल की कॉल्स के लिए शुभकामनाएँ!"},
+te:{noIssue:"నాకు ఎలాంటి సమస్య లేదు. అంతా బాగా జరుగుతోంది 😊",hny:"నూతన సంవత్సర 2027 శుభాకాంక్షలు!",hnySub:"ఈ రోజు శిక్షణ పూర్తి చేసినందుకు ధన్యవాదాలు. మీకు, మీ కుటుంబానికి రాబోయే సంవత్సరం శుభప్రదంగా ఉండాలి!",closeL:"మూసివేయండి",endT:"బాగుంది, మీరు స్వాగత వీడియో చూశారు!",endB:"తదుపరి: 3 ముఖ్యమైన రోజులు →",replay:"↺ మళ్లీ చూడండి",typeHint:"మీ సమాధానం బాక్స్‌లో టైప్ చేయండి. చిన్న మాటలు చాలు.",mic:"🎤 మాట్లాడండి (ఐచ్ఛికం)",stop:"⏹ ఆపడానికి ట్యాప్ చేయండి",micHint:"మాట్లాడండి 🎤 లేదా టైప్ చేయండి ⌨️, రెండూ సరే. మీ ఫోన్‌లో మైక్ పనిచేయకపోతే, బాక్స్‌లో టైప్ చేయండి.",date:"గురువారం, 31 డిసెంబర్ 2026",agendaL:"అజెండా",agendaT:"సరైన పూజలతో 2027 ప్రారంభం",agendaS:"జనవరిలో 3 ముఖ్యమైన పూజా రోజులు: ఎవరికి సూచించాలి, ఎందుకు. సుమారు 15 నిమిషాలు.",langL:"మీ భాషను ఎంచుకోండి",
+ s1t:"మీ పేరు",s1s:"శ్రీ మందిర్‌లో ఉన్న పేరు రాసి, హాజరుకు టిక్ చేయండి.",nameL:"శ్రీ మందిర్‌లో మీ పేరు",nameP:"ఉదా: ఆచార్య రుచి",attL:"నా హాజరు నమోదు చేయండి",hello:"నమస్తే జ్యోతిష్యులు {n} గారు! మీ హాజరు నమోదైంది.",welT:"స్వాగత వీడియో",welS:"ఈ చిన్న స్వాగత వీడియో చూడండి (3 నిమిషాలు).",vidSoon:"వీడియో త్వరలో వస్తుంది",
+ s2t:"3 ముఖ్యమైన రోజులు, వాటి పూజలు",s2s:"ప్రతి రోజుపై ట్యాప్ చేసి తెరవండి. పూజలు చదివి, మీ ఆలోచన రాయండి.",tap:"తెరవడానికి ట్యాప్ చేయండి",seenL:"✓ పూర్తైంది",whyDay:"ఈ రోజు ఎందుకు ప్రత్యేకం:",watch:"▶ వీడియో చూడండి",soon:"వీడియో త్వరలో వస్తుంది",wW:"ఇది ఎందుకు పనిచేస్తుంది",wS:"ఎవరికి సూచించాలి",wB:"లాభం",
+ ideaT:"💡 మీ ఆలోచన",ideaQ1:"1. ఈ పూజను ఏ యూజర్‌కు సూచిస్తారు?",ideaQ2:"2. కాల్‌లో మీరు ఏమి చెబుతారు?",ideaP1:"ఇక్కడ రాయండి",ideaP2:"మీ మాటలు ఇక్కడ రాయండి",exL:"ఉదాహరణ:",save:"సేవ్ చేయండి",saved:"సేవ్ అయింది. ధన్యవాదాలు!",saveFail:"సేవ్ కాలేదు. దయచేసి మీ RMకు చెప్పండి.",writeFirst:"దయచేసి ముందుగా ఏదైనా రాయండి.",
+ daysOpen:"3లో {n} రోజులు తెరిచారు",daysDone:"✓ 3 రోజులూ పూర్తయ్యాయి. తదుపరి నొక్కండి.",
+ s3t:"చీట్ షీట్",s3s:"కాల్ సమయంలో దీన్ని దగ్గర ఉంచుకోండి.",ifHas:"యూజర్‌కు ఉంటే →",sayThis:"ఇలా చెప్పండి:",tip:"ప్రతి కాల్‌కు ముందు: యూజర్ జర్నీ పేజీ చూడండి, కాల్ సమయంలోనే పూజా లింక్ పంపండి.",
+ s4t:"చిన్న క్విజ్",s4s:"3 ప్రశ్నలు. ప్రతి దానికి ఒక సమాధానం ఎంచుకోండి.",submit:"సమర్పించండి",submitted:"సమర్పించారు",answerAll:"దయచేసి 3 ప్రశ్నలకూ సమాధానం ఇవ్వండి.",sGood:"అద్భుతం!",sOk:"బాగుంది! సరైన సమాధానాలు ఆకుపచ్చలో ఉన్నాయి.",sLow:"సరైన సమాధానాలు ఆకుపచ్చలో చూడండి.",
+ s5t:"సహాయం కావాలా?",s5s:"మీ సమస్య లేదా సూచన చెప్పండి.",sevL:"సమస్య ఎంత తీవ్రమైనది?",sev:["ఎంచుకోండి","ఎక్కువ","మధ్యస్థం","తక్కువ"],catL:"ఏ విషయం గురించి?",catNote:"టైమ్ స్లాట్ లేదా షెడ్యూల్ మార్పుల కోసం స్లాట్-చేంజ్ ప్రక్రియను ఉపయోగించండి.",descL:"మీ సమస్య",descP:"ఏమి జరిగింది?",sugL:"మీ సూచన (ఐచ్ఛికం)",sugP:"మీ ఆలోచన",send:"పంపండి",sent:"ధన్యవాదాలు! టీమ్ మిమ్మల్ని సంప్రదిస్తుంది.",needFill:"దయచేసి మీ సమస్య లేదా సూచన రాయండి.",needSevCat:"దయచేసి తీవ్రత, విషయం ఎంచుకోండి.",
+ cats:["పేమెంట్లు, చెల్లింపులు","డ్యాష్‌బోర్డ్ లేదా పోర్టల్ తెరుచుకోవడం లేదు","రెవెన్యూ సంఖ్యలు తప్పుగా ఉన్నాయి","యాప్ లేదా వెబ్‌సైట్ సమస్య","బుకింగ్‌లు, యూజర్ జర్నీ పేజీ, రెమెడీ లింక్‌లు","కన్సల్టేషన్లు తక్కువగా ఉన్నాయి","ఇతరం"],catChoose:"ఎంచుకోండి",
+ back:"← వెనక్కి",next:"తదుపరి →",start:"ప్రారంభించండి →",finish:"పూర్తి ✓",step:"దశ {c} / 5",done:"శిక్షణ పూర్తైంది. ధన్యవాదాలు!",blkName:"దయచేసి మీ పేరు రాయండి.",blkAtt:"దయచేసి “నా హాజరు నమోదు చేయండి”కు టిక్ చేయండి.",blkDays:"దయచేసి 3 రోజులూ తెరవండి.",blkQuiz:"దయచేసి క్విజ్ సమర్పించండి.",finishMsg:"🙏 శిక్షణ పూర్తైంది. ధన్యవాదాలు, కొత్త సంవత్సరం కాల్స్‌కు శుభాకాంక్షలు!"},
+kn:{noIssue:"ನನಗೆ ಯಾವುದೇ ಸಮಸ್ಯೆ ಇಲ್ಲ. ಎಲ್ಲವೂ ಚೆನ್ನಾಗಿ ನಡೆಯುತ್ತಿದೆ 😊",hny:"ಹೊಸ ವರ್ಷ 2027ರ ಶುಭಾಶಯಗಳು!",hnySub:"ಇಂದಿನ ತರಬೇತಿ ಪೂರ್ಣಗೊಳಿಸಿದ್ದಕ್ಕೆ ಧನ್ಯವಾದಗಳು. ನಿಮಗೂ ನಿಮ್ಮ ಕುಟುಂಬಕ್ಕೂ ಮುಂದಿನ ವರ್ಷ ಶುಭವಾಗಲಿ!",closeL:"ಮುಚ್ಚಿ",endT:"ಚೆನ್ನಾಗಿದೆ, ನೀವು ಸ್ವಾಗತ ವಿಡಿಯೋ ನೋಡಿದ್ದೀರಿ!",endB:"ಮುಂದೆ: 3 ಪ್ರಮುಖ ದಿನಗಳು →",replay:"↺ ಮತ್ತೆ ನೋಡಿ",typeHint:"ನಿಮ್ಮ ಉತ್ತರವನ್ನು ಬಾಕ್ಸ್‌ನಲ್ಲಿ ಟೈಪ್ ಮಾಡಿ. ಚಿಕ್ಕ ಪದಗಳು ಸಾಕು.",mic:"🎤 ಮಾತನಾಡಿ (ಐಚ್ಛಿಕ)",stop:"⏹ ನಿಲ್ಲಿಸಲು ಟ್ಯಾಪ್ ಮಾಡಿ",micHint:"ಮಾತನಾಡಿ 🎤 ಅಥವಾ ಟೈಪ್ ಮಾಡಿ ⌨️, ಎರಡೂ ಸರಿ. ನಿಮ್ಮ ಫೋನ್‌ನಲ್ಲಿ ಮೈಕ್ ಕೆಲಸ ಮಾಡದಿದ್ದರೆ, ಬಾಕ್ಸ್‌ನಲ್ಲಿ ಟೈಪ್ ಮಾಡಿ.",date:"ಗುರುವಾರ, 31 ಡಿಸೆಂಬರ್ 2026",agendaL:"ಅಜೆಂಡಾ",agendaT:"ಸರಿಯಾದ ಪೂಜೆಗಳೊಂದಿಗೆ 2027ರ ಆರಂಭ",agendaS:"ಜನವರಿಯ 3 ಪ್ರಮುಖ ಪೂಜಾ ದಿನಗಳು: ಯಾರಿಗೆ ಸೂಚಿಸಬೇಕು, ಏಕೆ. ಸುಮಾರು 15 ನಿಮಿಷ.",langL:"ನಿಮ್ಮ ಭಾಷೆಯನ್ನು ಆರಿಸಿ",
+ s1t:"ನಿಮ್ಮ ಹೆಸರು",s1s:"ಶ್ರೀ ಮಂದಿರದಲ್ಲಿರುವ ಹೆಸರನ್ನು ಬರೆದು, ಹಾಜರಾತಿಗೆ ಟಿಕ್ ಮಾಡಿ.",nameL:"ಶ್ರೀ ಮಂದಿರದಲ್ಲಿ ನಿಮ್ಮ ಹೆಸರು",nameP:"ಉದಾ: ಆಚಾರ್ಯ ರುಚಿ",attL:"ನನ್ನ ಹಾಜರಾತಿ ದಾಖಲಿಸಿ",hello:"ನಮಸ್ತೆ ಜ್ಯೋತಿಷಿ {n} ಅವರೇ! ನಿಮ್ಮ ಹಾಜರಾತಿ ದಾಖಲಾಗಿದೆ.",welT:"ಸ್ವಾಗತ ವಿಡಿಯೋ",welS:"ಈ ಚಿಕ್ಕ ಸ್ವಾಗತ ವಿಡಿಯೋ ನೋಡಿ (3 ನಿಮಿಷ).",vidSoon:"ವಿಡಿಯೋ ಶೀಘ್ರದಲ್ಲೇ ಬರುತ್ತದೆ",
+ s2t:"3 ಪ್ರಮುಖ ದಿನಗಳು ಮತ್ತು ಅವುಗಳ ಪೂಜೆಗಳು",s2s:"ಪ್ರತಿ ದಿನದ ಮೇಲೆ ಟ್ಯಾಪ್ ಮಾಡಿ ತೆರೆಯಿರಿ. ಪೂಜೆಗಳನ್ನು ಓದಿ, ನಂತರ ನಿಮ್ಮ ಆಲೋಚನೆ ಬರೆಯಿರಿ.",tap:"ತೆರೆಯಲು ಟ್ಯಾಪ್ ಮಾಡಿ",seenL:"✓ ಮುಗಿದಿದೆ",whyDay:"ಈ ದಿನ ಏಕೆ ವಿಶೇಷ:",watch:"▶ ವಿಡಿಯೋ ನೋಡಿ",soon:"ವಿಡಿಯೋ ಶೀಘ್ರದಲ್ಲೇ ಬರುತ್ತದೆ",wW:"ಇದು ಏಕೆ ಫಲ ನೀಡುತ್ತದೆ",wS:"ಯಾರಿಗೆ ಸೂಚಿಸಬೇಕು",wB:"ಲಾಭ",
+ ideaT:"💡 ನಿಮ್ಮ ಆಲೋಚನೆ",ideaQ1:"1. ಈ ಪೂಜೆಯನ್ನು ಯಾವ ಯೂಸರ್‌ಗೆ ಸೂಚಿಸುತ್ತೀರಿ?",ideaQ2:"2. ಕಾಲ್‌ನಲ್ಲಿ ನೀವು ಏನು ಹೇಳುತ್ತೀರಿ?",ideaP1:"ಇಲ್ಲಿ ಬರೆಯಿರಿ",ideaP2:"ನಿಮ್ಮ ಮಾತು ಇಲ್ಲಿ ಬರೆಯಿರಿ",exL:"ಉದಾಹರಣೆ:",save:"ಸೇವ್ ಮಾಡಿ",saved:"ಸೇವ್ ಆಯಿತು. ಧನ್ಯವಾದಗಳು!",saveFail:"ಸೇವ್ ಆಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ನಿಮ್ಮ RMಗೆ ತಿಳಿಸಿ.",writeFirst:"ದಯವಿಟ್ಟು ಮೊದಲು ಏನಾದರೂ ಬರೆಯಿರಿ.",
+ daysOpen:"3ರಲ್ಲಿ {n} ದಿನ ತೆರೆದಿದ್ದೀರಿ",daysDone:"✓ 3 ದಿನಗಳೂ ಮುಗಿದಿವೆ. ಮುಂದೆ ಒತ್ತಿ.",
+ s3t:"ಚೀಟ್ ಶೀಟ್",s3s:"ಕಾಲ್ ಸಮಯದಲ್ಲಿ ಇದನ್ನು ಹತ್ತಿರ ಇಟ್ಟುಕೊಳ್ಳಿ.",ifHas:"ಯೂಸರ್‌ಗೆ ಇದ್ದರೆ →",sayThis:"ಹೀಗೆ ಹೇಳಿ:",tip:"ಪ್ರತಿ ಕಾಲ್‌ಗೆ ಮೊದಲು: ಯೂಸರ್ ಜರ್ನಿ ಪೇಜ್ ನೋಡಿ, ಕಾಲ್ ಸಮಯದಲ್ಲೇ ಪೂಜೆಯ ಲಿಂಕ್ ಕಳುಹಿಸಿ.",
+ s4t:"ಚಿಕ್ಕ ಕ್ವಿಜ್",s4s:"3 ಪ್ರಶ್ನೆಗಳು. ಪ್ರತಿಯೊಂದಕ್ಕೂ ಒಂದು ಉತ್ತರ ಆರಿಸಿ.",submit:"ಸಲ್ಲಿಸಿ",submitted:"ಸಲ್ಲಿಸಲಾಗಿದೆ",answerAll:"ದಯವಿಟ್ಟು 3 ಪ್ರಶ್ನೆಗಳಿಗೂ ಉತ್ತರಿಸಿ.",sGood:"ಅದ್ಭುತ!",sOk:"ಚೆನ್ನಾಗಿದೆ! ಸರಿಯಾದ ಉತ್ತರಗಳು ಹಸಿರು ಬಣ್ಣದಲ್ಲಿವೆ.",sLow:"ಸರಿಯಾದ ಉತ್ತರಗಳನ್ನು ಹಸಿರು ಬಣ್ಣದಲ್ಲಿ ನೋಡಿ.",
+ s5t:"ಸಹಾಯ ಬೇಕೇ?",s5s:"ನಿಮ್ಮ ಸಮಸ್ಯೆ ಅಥವಾ ಸಲಹೆ ತಿಳಿಸಿ.",sevL:"ಸಮಸ್ಯೆ ಎಷ್ಟು ಗಂಭೀರ?",sev:["ಆರಿಸಿ","ಹೆಚ್ಚು","ಮಧ್ಯಮ","ಕಡಿಮೆ"],catL:"ಯಾವುದರ ಬಗ್ಗೆ?",catNote:"ಟೈಮ್ ಸ್ಲಾಟ್ ಅಥವಾ ವೇಳಾಪಟ್ಟಿ ಬದಲಾವಣೆಗಾಗಿ ಸ್ಲಾಟ್-ಚೇಂಜ್ ಪ್ರಕ್ರಿಯೆ ಬಳಸಿ.",descL:"ನಿಮ್ಮ ಸಮಸ್ಯೆ",descP:"ಏನಾಯಿತು?",sugL:"ನಿಮ್ಮ ಸಲಹೆ (ಐಚ್ಛಿಕ)",sugP:"ನಿಮ್ಮ ಆಲೋಚನೆ",send:"ಕಳುಹಿಸಿ",sent:"ಧನ್ಯವಾದಗಳು! ತಂಡ ನಿಮ್ಮನ್ನು ಸಂಪರ್ಕಿಸುತ್ತದೆ.",needFill:"ದಯವಿಟ್ಟು ನಿಮ್ಮ ಸಮಸ್ಯೆ ಅಥವಾ ಸಲಹೆ ಬರೆಯಿರಿ.",needSevCat:"ದಯವಿಟ್ಟು ಗಂಭೀರತೆ ಮತ್ತು ವಿಷಯ ಆರಿಸಿ.",
+ cats:["ಪೇಮೆಂಟ್ ಮತ್ತು ಪಾವತಿಗಳು","ಡ್ಯಾಶ್‌ಬೋರ್ಡ್ ಅಥವಾ ಪೋರ್ಟಲ್ ತೆರೆಯುತ್ತಿಲ್ಲ","ರೆವೆನ್ಯೂ ಸಂಖ್ಯೆಗಳು ತಪ್ಪಾಗಿವೆ","ಆ್ಯಪ್ ಅಥವಾ ವೆಬ್‌ಸೈಟ್ ಸಮಸ್ಯೆ","ಬುಕಿಂಗ್, ಯೂಸರ್ ಜರ್ನಿ ಪೇಜ್, ರೆಮಿಡಿ ಲಿಂಕ್‌ಗಳು","ಕನ್ಸಲ್ಟೇಶನ್‌ಗಳು ಕಡಿಮೆ ಇವೆ","ಇತರೆ"],catChoose:"ಆರಿಸಿ",
+ back:"← ಹಿಂದೆ",next:"ಮುಂದೆ →",start:"ಆರಂಭಿಸಿ →",finish:"ಮುಗಿಸಿ ✓",step:"ಹಂತ {c} / 5",done:"ತರಬೇತಿ ಪೂರ್ಣಗೊಂಡಿದೆ. ಧನ್ಯವಾದಗಳು!",blkName:"ದಯವಿಟ್ಟು ನಿಮ್ಮ ಹೆಸರು ಬರೆಯಿರಿ.",blkAtt:"ದಯವಿಟ್ಟು “ನನ್ನ ಹಾಜರಾತಿ ದಾಖಲಿಸಿ”ಗೆ ಟಿಕ್ ಮಾಡಿ.",blkDays:"ದಯವಿಟ್ಟು 3 ದಿನಗಳನ್ನೂ ತೆರೆಯಿರಿ.",blkQuiz:"ದಯವಿಟ್ಟು ಕ್ವಿಜ್ ಸಲ್ಲಿಸಿ.",finishMsg:"🙏 ತರಬೇತಿ ಪೂರ್ಣಗೊಂಡಿದೆ. ಧನ್ಯವಾದಗಳು, ಹೊಸ ವರ್ಷದ ಕಾಲ್‌ಗಳಿಗೆ ಶುಭಾಶಯಗಳು!"}
+};
+const CAT_EN = UI.en.cats, SEV_EN = ["","High","Medium","Low"];
+
+const DAYS = [
+ {d:"1",m:{en:"JAN · FRI",hi:"जन · शुक्र",te:"జన · శుక్ర",kn:"ಜನ · ಶುಕ್ರ"},
+  t:{en:"New Year + Lakshmi's Friday",hi:"नया साल + लक्ष्मी जी का शुक्रवार",te:"కొత్త సంవత్సరం + లక్ష్మి శుక్రవారం",kn:"ಹೊಸ ವರ್ಷ + ಲಕ್ಷ್ಮಿ ಶುಕ್ರವಾರ"},
+  why:{en:"The first day of 2027 is a Friday, Maa Lakshmi's day. A puja today gives a blessed start to the whole year.",hi:"2027 का पहला दिन शुक्रवार है, माँ लक्ष्मी का दिन। आज की पूजा पूरे साल को शुभ शुरुआत देती है।",te:"2027 మొదటి రోజు శుక్రవారం, లక్ష్మి అమ్మవారి రోజు. ఈ రోజు పూజ సంవత్సరమంతటికీ శుభారంభం ఇస్తుంది.",kn:"2027ರ ಮೊದಲ ದಿನ ಶುಕ್ರವಾರ, ಮಹಾಲಕ್ಷ್ಮಿಯ ದಿನ. ಇಂದಿನ ಪೂಜೆ ಇಡೀ ವರ್ಷಕ್ಕೆ ಶುಭ ಆರಂಭ ನೀಡುತ್ತದೆ."},
+  hint:{en:"Look for: weak Venus · 2nd or 11th lord in 6, 8 or 12 · Guru Chandal in 2nd or 11th · weak 7th house (for Baidyanath)",hi:"देखें: कमज़ोर शुक्र · दूसरे या ग्यारहवें भाव का स्वामी 6, 8, 12 में · दूसरे या ग्यारहवें में गुरु चांडाल · कमज़ोर सातवाँ भाव (बैद्यनाथ के लिए)",te:"చూడండి: బలహీన శుక్రుడు · 2వ లేదా 11వ భావాధిపతి 6, 8, 12లో · 2వ లేదా 11వ భావంలో గురు చండాల · బలహీన 7వ భావం (బైద్యనాథ్ కోసం)",kn:"ನೋಡಿ: ದುರ್ಬಲ ಶುಕ್ರ · 2ನೇ ಅಥವಾ 11ನೇ ಭಾವಾಧಿಪತಿ 6, 8, 12ರಲ್ಲಿ · 2ನೇ ಅಥವಾ 11ನೇ ಭಾವದಲ್ಲಿ ಗುರು ಚಾಂಡಾಲ · ದುರ್ಬಲ 7ನೇ ಭಾವ (ಬೈದ್ಯನಾಥಕ್ಕೆ)"},
+  ex:{en:"Today is the first day of the year, and it's a Friday, Maa Lakshmi's day. The sankalp you take today sets the tone for the whole year. In your chart the 2nd lord is weak, which is why money comes but doesn't stay. Start the year with the Kuber–Lakshmi–Bhairav puja.",
+   hi:"आज साल का पहला दिन है और शुक्रवार भी, माँ लक्ष्मी का दिन। आज लिया गया संकल्प पूरे साल की दिशा तय करता है। आपकी कुंडली में दूसरे भाव का स्वामी कमज़ोर है, इसलिए धन आता है पर टिकता नहीं। कुबेर–लक्ष्मी–भैरव पूजा से साल की शुरुआत कीजिए।",
+   te:"ఈ రోజు సంవత్సరంలో మొదటి రోజు, అలాగే శుక్రవారం, మహాలక్ష్మి అమ్మవారి రోజు. ఈ రోజు తీసుకునే సంకల్పం సంవత్సరమంతటికీ దిశను నిర్ణయిస్తుంది. మీ జాతకంలో 2వ భావాధిపతి బలహీనంగా ఉన్నాడు, అందుకే డబ్బు వస్తుంది కానీ నిలవదు. కుబేర–లక్ష్మి–భైరవ పూజతో సంవత్సరాన్ని ప్రారంభించండి.",
+   kn:"ಇಂದು ವರ್ಷದ ಮೊದಲ ದಿನ, ಜೊತೆಗೆ ಶುಕ್ರವಾರ, ಮಹಾಲಕ್ಷ್ಮಿಯ ದಿನ. ಇಂದು ಮಾಡುವ ಸಂಕಲ್ಪ ಇಡೀ ವರ್ಷದ ದಿಕ್ಕನ್ನು ನಿರ್ಧರಿಸುತ್ತದೆ. ನಿಮ್ಮ ಜಾತಕದಲ್ಲಿ 2ನೇ ಭಾವಾಧಿಪತಿ ದುರ್ಬಲನಾಗಿದ್ದಾನೆ, ಅದಕ್ಕೆ ಹಣ ಬರುತ್ತದೆ ಆದರೆ ಉಳಿಯುವುದಿಲ್ಲ. ಕುಬೇರ–ಲಕ್ಷ್ಮಿ–ಭೈರವ ಪೂಜೆಯಿಂದ ವರ್ಷವನ್ನು ಆರಂಭಿಸಿ."},
+  p:[
+   {n:"3 Day Lakshmi Narayan Puja – 51 Shri Sukta, 51 Purush Sukta, 51 Kanakdhara Path",tp:"Dirgha Vishnu Temple, Mathura",v:"1e1EhjXWqAo7W-cNIyZ7p91ori0hG_GxH",
+    w:{en:"3-day puja (1–3 Jan) for Lakshmi and Narayan together. Lakshmi stays where Narayan is worshipped.",hi:"3 दिन की पूजा (1–3 जनवरी), लक्ष्मी और नारायण साथ में। जहाँ नारायण की पूजा होती है, वहाँ लक्ष्मी रुकती हैं।",te:"3 రోజుల పూజ (జనవరి 1–3), లక్ష్మి నారాయణులకు కలిపి. నారాయణుని పూజించే చోట లక్ష్మి నిలుస్తుంది.",kn:"3 ದಿನಗಳ ಪೂಜೆ (ಜನವರಿ 1–3), ಲಕ್ಷ್ಮಿ ನಾರಾಯಣರಿಗೆ ಜೊತೆಯಾಗಿ. ನಾರಾಯಣನನ್ನು ಪೂಜಿಸುವಲ್ಲಿ ಲಕ್ಷ್ಮಿ ನೆಲೆಸುತ್ತಾಳೆ."},
+    s:{en:"Wants savings and steady income; weak 2nd or 11th house; weak Venus",hi:"बचत और स्थिर आय चाहिए; दूसरा या ग्यारहवाँ भाव कमज़ोर; शुक्र कमज़ोर",te:"పొదుపు, స్థిర ఆదాయం కావాలి; 2వ లేదా 11వ భావం బలహీనం; శుక్రుడు బలహీనం",kn:"ಉಳಿತಾಯ, ಸ್ಥಿರ ಆದಾಯ ಬೇಕು; 2ನೇ ಅಥವಾ 11ನೇ ಭಾವ ದುರ್ಬಲ; ಶುಕ್ರ ದುರ್ಬಲ"},
+    b:{en:"Wealth and family prosperity",hi:"धन और परिवार में समृद्धि",te:"ధనం, కుటుంబ సమృద్ధి",kn:"ಸಂಪತ್ತು ಮತ್ತು ಕುಟುಂಬದ ಸಮೃದ್ಧಿ"}},
+   {n:"New Year Special Baidyanath Jyotirlinga Mahagathbandhan Pujan and 16 Shringaar Pujan",tp:"Baidyanath Jyotirlinga, Jharkhand",v:"1OaLaX0N5mg65keNFVYUe6JyW70ebkHDY",
+    w:{en:"Jyotirlinga and Shaktipeeth in one place, so Shiva and Parvati are worshipped together. Gathbandhan is the sacred knot of husband and wife.",hi:"ज्योतिर्लिंग और शक्तिपीठ एक ही जगह, शिव-पार्वती की साथ में पूजा। गठबंधन पति-पत्नी की पवित्र गाँठ है।",te:"జ్యోతిర్లింగం, శక్తిపీఠం ఒకే చోట, శివపార్వతులకు కలిపి పూజ. గఠబంధనం భార్యాభర్తల పవిత్ర ముడి.",kn:"ಜ್ಯೋತಿರ್ಲಿಂಗ ಮತ್ತು ಶಕ್ತಿಪೀಠ ಒಂದೇ ಸ್ಥಳದಲ್ಲಿ, ಶಿವ-ಪಾರ್ವತಿಗೆ ಜೊತೆಯಾಗಿ ಪೂಜೆ. ಗಠಬಂಧನ ಗಂಡ-ಹೆಂಡತಿಯ ಪವಿತ್ರ ಗಂಟು."},
+    s:{en:"Fights in marriage; marriage delay; weak 7th house",hi:"शादी में झगड़े; विवाह में देरी; सातवाँ भाव कमज़ोर",te:"వివాహంలో గొడవలు; పెళ్లి ఆలస్యం; 7వ భావం బలహీనం",kn:"ವಿವಾಹದಲ್ಲಿ ಜಗಳ; ಮದುವೆ ತಡ; 7ನೇ ಭಾವ ದುರ್ಬಲ"},
+    b:{en:"Harmony in marriage",hi:"दांपत्य में प्रेम और सामंजस्य",te:"దాంపత్యంలో సామరస్యం",kn:"ದಾಂಪತ್ಯದಲ್ಲಿ ಸಾಮರಸ್ಯ"}},
+   {n:"11,000 Kuber Mantra Jaap, 11,000 Lakshmi Mantra Jaap, Swarnakarshan Bhairav Kavach Path and 108 Kamal Archana",tp:"Mahalakshmi Ambabai Shaktipeetha, Kolhapur",v:"12Lz9a5suNxYmKmMzXKz79AeHJLkbi6Uc",
+    w:{en:"Lakshmi gives money, Kuber keeps it, and Swarnakarshan Bhairav protects it.",hi:"लक्ष्मी धन देती हैं, कुबेर उसे संभालते हैं, और स्वर्णाकर्षण भैरव उसकी रक्षा करते हैं।",te:"లక్ష్మి ధనం ఇస్తుంది, కుబేరుడు దాన్ని కాపాడుతాడు, స్వర్ణాకర్షణ భైరవుడు రక్షిస్తాడు.",kn:"ಲಕ್ಷ್ಮಿ ಹಣ ಕೊಡುತ್ತಾಳೆ, ಕುಬೇರ ಅದನ್ನು ಕಾಪಾಡುತ್ತಾನೆ, ಸ್ವರ್ಣಾಕರ್ಷಣ ಭೈರವ ರಕ್ಷಿಸುತ್ತಾನೆ."},
+    s:{en:"Earns but can't save; debt; business owners",hi:"कमाते हैं पर बचत नहीं; कर्ज़; व्यापारी",te:"సంపాదిస్తారు కానీ పొదుపు లేదు; అప్పులు; వ్యాపారులు",kn:"ಸಂಪಾದನೆ ಇದೆ ಆದರೆ ಉಳಿತಾಯ ಇಲ್ಲ; ಸಾಲ; ವ್ಯಾಪಾರಿಗಳು"},
+    b:{en:"Money stays and grows",hi:"धन टिकता और बढ़ता है",te:"ధనం నిలుస్తుంది, పెరుగుతుంది",kn:"ಹಣ ಉಳಿಯುತ್ತದೆ, ಬೆಳೆಯುತ್ತದೆ"}}]},
+ {d:"2",m:{en:"JAN · SAT",hi:"जन · शनि",te:"జన · శని",kn:"ಜನ · ಶನಿ"},
+  t:{en:"First Saturday + Rahu's Swati Nakshatra",hi:"पहला शनिवार + राहु का स्वाति नक्षत्र",te:"మొదటి శనివారం + రాహువు స్వాతి నక్షత్రం",kn:"ಮೊದಲ ಶನಿವಾರ + ರಾಹುವಿನ ಸ್ವಾತಿ ನಕ್ಷತ್ರ"},
+  why:{en:"Saturday is Shani's and Hanuman's day, and Swati is Rahu's nakshatra. The best day to calm Shani and Rahu for the year.",hi:"शनिवार शनि और हनुमान जी का दिन है, और स्वाति राहु का नक्षत्र है। पूरे साल के लिए शनि और राहु को शांत करने का सबसे अच्छा दिन।",te:"శనివారం శని, హనుమంతుని రోజు; స్వాతి రాహువు నక్షత్రం. సంవత్సరమంతా శని, రాహువులను శాంతింపజేయడానికి ఉత్తమ రోజు.",kn:"ಶನಿವಾರ ಶನಿ ಮತ್ತು ಹನುಮಂತನ ದಿನ, ಸ್ವಾತಿ ರಾಹುವಿನ ನಕ್ಷತ್ರ. ವರ್ಷವಿಡೀ ಶನಿ ಮತ್ತು ರಾಹುವನ್ನು ಶಾಂತಗೊಳಿಸಲು ಉತ್ತಮ ದಿನ."},
+  hint:{en:"Look for: Moon in Aquarius, Pisces or Aries (Sade Sati) · Moon in Leo or Sagittarius (Dhaiya) · Moon with Shani or Rahu · Shani or Rahu dasha",hi:"देखें: चंद्र कुंभ, मीन या मेष में (साढ़े साती) · चंद्र सिंह या धनु में (ढैया) · चंद्र के साथ शनि या राहु · शनि या राहु की दशा",te:"చూడండి: చంద్రుడు కుంభ, మీన లేదా మేషంలో (ఏలినాటి శని) · చంద్రుడు సింహ లేదా ధనుస్సులో (అష్టమ/అర్ధాష్టమ శని) · చంద్రునితో శని లేదా రాహువు · శని లేదా రాహు దశ",kn:"ನೋಡಿ: ಚಂದ್ರ ಕುಂಭ, ಮೀನ ಅಥವಾ ಮೇಷದಲ್ಲಿ (ಸಾಡೇಸಾತಿ) · ಚಂದ್ರ ಸಿಂಹ ಅಥವಾ ಧನುವಿನಲ್ಲಿ (ಅಷ್ಟಮ/ಅರ್ಧಾಷ್ಟಮ ಶನಿ) · ಚಂದ್ರನ ಜೊತೆ ಶನಿ ಅಥವಾ ರಾಹು · ಶನಿ ಅಥವಾ ರಾಹು ದಶೆ"},
+  ex:{en:"This is the first Saturday of 2027, and it falls in Swati nakshatra, which is ruled by Rahu. Your Sade Sati is running. There's nothing to fear: Shani rewards hard work. If we calm Shani at the very start of the year, the whole year stays steady.",
+   hi:"यह 2027 का पहला शनिवार है और स्वाति नक्षत्र भी, जो राहु का नक्षत्र है। आपकी साढ़े साती चल रही है, डरने की बात नहीं, शनि मेहनत का फल देते हैं। साल की शुरुआत में ही शनि को शांत कर लेंगे तो पूरा साल स्थिर रहेगा।",
+   te:"ఇది 2027లో మొదటి శనివారం, అలాగే రాహువుకు చెందిన స్వాతి నక్షత్రం. మీకు ఏలినాటి శని నడుస్తోంది. భయపడాల్సిన అవసరం లేదు, శని కష్టానికి తగిన ఫలితం ఇస్తాడు. సంవత్సరం ప్రారంభంలోనే శనిని శాంతింపజేస్తే, సంవత్సరమంతా స్థిరంగా ఉంటుంది.",
+   kn:"ಇದು 2027ರ ಮೊದಲ ಶನಿವಾರ, ಜೊತೆಗೆ ರಾಹುವಿನ ಸ್ವಾತಿ ನಕ್ಷತ್ರ. ನಿಮಗೆ ಸಾಡೇಸಾತಿ ನಡೆಯುತ್ತಿದೆ. ಭಯಪಡುವ ಅಗತ್ಯವಿಲ್ಲ, ಶನಿ ಶ್ರಮಕ್ಕೆ ತಕ್ಕ ಫಲ ಕೊಡುತ್ತಾನೆ. ವರ್ಷದ ಆರಂಭದಲ್ಲೇ ಶನಿಯನ್ನು ಶಾಂತಗೊಳಿಸಿದರೆ ಇಡೀ ವರ್ಷ ಸ್ಥಿರವಾಗಿರುತ್ತದೆ."},
+  p:[
+   {n:"Shani Saade Saati Peeda Shanti Mahapuja, Shani Til Tel Abhishek and Mahadasha Shanti Mahapuja",tp:"Navgraha Shani Temple, Ujjain",v:"1mb7eIoL0GM5iGdRVu9_Eg2aeNksogtwF",
+    w:{en:"The first Saturday sets Shani's effect for the whole year. Til-tel abhishek calms Shani.",hi:"पहला शनिवार पूरे साल का शनि का असर तय करता है। तिल-तेल अभिषेक से शनि शांत होते हैं।",te:"మొదటి శనివారం సంవత్సరమంతా శని ప్రభావాన్ని నిర్ణయిస్తుంది. తిల-తైల అభిషేకంతో శని శాంతిస్తాడు.",kn:"ಮೊದಲ ಶನಿವಾರ ವರ್ಷವಿಡೀ ಶನಿಯ ಪ್ರಭಾವವನ್ನು ನಿರ್ಧರಿಸುತ್ತದೆ. ಎಳ್ಳೆಣ್ಣೆ ಅಭಿಷೇಕದಿಂದ ಶನಿ ಶಾಂತನಾಗುತ್ತಾನೆ."},
+    s:{en:"Sade Sati or Dhaiya; Shani dasha; delays, no result for hard work",hi:"साढ़े साती या ढैया; शनि की दशा; काम में देरी, मेहनत का फल नहीं",te:"ఏలినాటి శని లేదా అష్టమ శని; శని దశ; ఆలస్యాలు, కష్టానికి ఫలితం లేదు",kn:"ಸಾಡೇಸಾತಿ ಅಥವಾ ಅಷ್ಟಮ ಶನಿ; ಶನಿ ದಶೆ; ಕೆಲಸದಲ್ಲಿ ವಿಳಂಬ, ಶ್ರಮಕ್ಕೆ ಫಲ ಇಲ್ಲ"},
+    b:{en:"Relief from Shani, stability",hi:"शनि से राहत, स्थिरता",te:"శని నుండి ఉపశమనం, స్థిరత్వం",kn:"ಶನಿಯಿಂದ ಪರಿಹಾರ, ಸ್ಥಿರತೆ"}},
+   {n:"Shani–Chandra–Rahu Shanti: 23,000 Shani, 11,000 Chandra, 18,000 Rahu and 11,000 Mahamrityunjaya Mantra Jaap and Havan",tp:"Rahu Paithani Temple, Navgraha Shani Temple, Someshwar Mahadev Temple",v:"1KI4TPoYXy71kD8v2YbbAyvDGb9OpzLh_",
+    w:{en:"Calms Shani + Moon (Vish Yog), Moon + Rahu (Grahan Dosh) and Shani + Rahu. Mahamrityunjaya gives Shiva's protection.",hi:"शनि + चंद्र (विष योग), चंद्र + राहु (ग्रहण दोष) और शनि + राहु को शांत करता है। महामृत्युंजय से शिव की रक्षा।",te:"శని + చంద్ర (విష యోగం), చంద్ర + రాహు (గ్రహణ దోషం), శని + రాహు దోషాలను శాంతింపజేస్తుంది. మహామృత్యుంజయంతో శివుని రక్ష.",kn:"ಶನಿ + ಚಂದ್ರ (ವಿಷ ಯೋಗ), ಚಂದ್ರ + ರಾಹು (ಗ್ರಹಣ ದೋಷ), ಶನಿ + ರಾಹು ದೋಷಗಳನ್ನು ಶಾಂತಗೊಳಿಸುತ್ತದೆ. ಮಹಾಮೃತ್ಯುಂಜಯದಿಂದ ಶಿವನ ರಕ್ಷಣೆ."},
+    s:{en:"Moon with Shani or Rahu; overthinking, poor sleep, stress",hi:"चंद्र के साथ शनि या राहु; ज़्यादा सोचना, कम नींद, तनाव",te:"చంద్రునితో శని లేదా రాహువు; అతిగా ఆలోచించడం, నిద్ర లేమి, ఒత్తిడి",kn:"ಚಂದ್ರನ ಜೊತೆ ಶನಿ ಅಥವಾ ರಾಹು; ಅತಿಯಾದ ಯೋಚನೆ, ನಿದ್ರೆ ಕಡಿಮೆ, ಒತ್ತಡ"},
+    b:{en:"Peace of mind",hi:"मन की शांति",te:"మనశ్శాంతి",kn:"ಮನಸ್ಸಿನ ಶಾಂತಿ"}},
+   {n:"Shani Til-Tel Abhishek, 18,000 Rahu Mool Mantra Jaap and Hanuman Sindoor Abhishek",tp:"Navgraha Shani Temple, Rahu Paithani Temple, Khedapati Hanuman Temple",v:"1neUCvvMOHiKfjx_sI5ltbz-SUib4_sBo",
+    w:{en:"3 temples for the day's 3 links: Shani, Rahu and Hanuman. Shani does not trouble Hanuman's devotees.",hi:"दिन के 3 जुड़ाव के लिए 3 मंदिर: शनि, राहु और हनुमान। हनुमान भक्तों को शनि परेशान नहीं करते।",te:"ఈ రోజు 3 సంబంధాల కోసం 3 ఆలయాలు: శని, రాహువు, హనుమంతుడు. హనుమంతుని భక్తులను శని బాధించడు.",kn:"ಈ ದಿನದ 3 ಸಂಬಂಧಗಳಿಗೆ 3 ದೇವಾಲಯಗಳು: ಶನಿ, ರಾಹು ಮತ್ತು ಹನುಮಂತ. ಹನುಮಂತನ ಭಕ್ತರಿಗೆ ಶನಿ ತೊಂದರೆ ಕೊಡುವುದಿಲ್ಲ."},
+    s:{en:"Sudden obstacles and delays; Rahu dasha",hi:"अचानक रुकावटें और देरी; राहु की दशा",te:"అకస్మాత్తు ఆటంకాలు, ఆలస్యాలు; రాహు దశ",kn:"ಅಚಾನಕ್ ಅಡೆತಡೆಗಳು, ವಿಳಂಬ; ರಾಹು ದಶೆ"},
+    b:{en:"Courage to cross obstacles",hi:"रुकावटें पार करने का साहस",te:"ఆటంకాలు దాటే ధైర్యం",kn:"ಅಡೆತಡೆ ದಾಟುವ ಧೈರ್ಯ"}}]},
+ {d:"7",m:{en:"JAN · THU",hi:"जन · गुरु",te:"జన · గురు",kn:"ಜನ · ಗುರು"},
+  t:{en:"Pausha Amavasya (first of 2027)",hi:"पौष अमावस्या (2027 की पहली)",te:"పుష్య అమావాస్య (2027లో మొదటిది)",kn:"ಪುಷ್ಯ ಅಮಾವಾಸ್ಯೆ (2027ರ ಮೊದಲನೆಯದು)"},
+  why:{en:"Amavasya is the day for ancestors and for protection. Pausha Amavasya is as important as Pitru Paksha.",hi:"अमावस्या पूर्वजों और रक्षा का दिन है। पौष अमावस्या पितृ पक्ष जितनी महत्वपूर्ण है।",te:"అమావాస్య పూర్వీకుల కోసం, రక్షణ కోసం చేసే రోజు. పుష్య అమావాస్యకు పితృ పక్షమంత ప్రాముఖ్యత ఉంది.",kn:"ಅಮಾವಾಸ್ಯೆ ಪಿತೃಗಳಿಗಾಗಿ ಮತ್ತು ರಕ್ಷಣೆಗಾಗಿ ಮಾಡುವ ದಿನ. ಪುಷ್ಯ ಅಮಾವಾಸ್ಯೆ ಪಿತೃ ಪಕ್ಷದಷ್ಟೇ ಮುಖ್ಯ."},
+  hint:{en:"Look for: Sun with Rahu or Shani (Pitra Dosh) · Rahu or Ketu in 9th · Ketu in 5th · Kaal Sarp · weak 6th, 8th or 12th (enemies, nazar)",hi:"देखें: सूर्य के साथ राहु या शनि (पितृ दोष) · नौवें भाव में राहु या केतु · पाँचवें में केतु · काल सर्प · कमज़ोर 6, 8, 12 भाव (शत्रु, नज़र)",te:"చూడండి: సూర్యునితో రాహు లేదా శని (పితృ దోషం) · 9వ భావంలో రాహు లేదా కేతు · 5వ భావంలో కేతు · కాలసర్ప దోషం · బలహీన 6, 8, 12 భావాలు (శత్రువులు, దిష్టి)",kn:"ನೋಡಿ: ಸೂರ್ಯನ ಜೊತೆ ರಾಹು ಅಥವಾ ಶನಿ (ಪಿತೃ ದೋಷ) · 9ನೇ ಭಾವದಲ್ಲಿ ರಾಹು ಅಥವಾ ಕೇತು · 5ನೇ ಭಾವದಲ್ಲಿ ಕೇತು · ಕಾಲಸರ್ಪ ದೋಷ · ದುರ್ಬಲ 6, 8, 12 ಭಾವಗಳು (ಶತ್ರುಗಳು, ದೃಷ್ಟಿ)"},
+  ex:{en:"7 January is the first Amavasya of the year, and Pausha Amavasya is considered as important as Pitru Paksha. Rahu in your 9th house shows Pitra Dosh, which is why the family keeps facing obstacles. A Tripindi Shraddh at Gaya Ji brings peace to your ancestors and their blessings to you.",
+   hi:"7 जनवरी साल की पहली अमावस्या है, और पौष अमावस्या को पितृ पक्ष जितना महत्व दिया जाता है। आपके नौवें भाव में राहु है, जो पितृ दोष दिखाता है, इसलिए परिवार में बार-बार रुकावटें आती हैं। गया जी में त्रिपिंडी श्राद्ध से पूर्वजों को शांति मिलेगी और उनका आशीर्वाद मिलेगा।",
+   te:"జనవరి 7 ఈ సంవత్సరంలో మొదటి అమావాస్య. పుష్య అమావాస్యకు పితృ పక్షమంత ప్రాముఖ్యత ఉంది. మీ జాతకంలో 9వ భావంలో రాహువు ఉన్నాడు, ఇది పితృ దోషాన్ని సూచిస్తుంది, అందుకే కుటుంబంలో మళ్లీ మళ్లీ ఆటంకాలు వస్తున్నాయి. గయాజీలో త్రిపిండి శ్రాద్ధం చేస్తే పూర్వీకులకు శాంతి కలుగుతుంది, వారి ఆశీర్వాదం లభిస్తుంది.",
+   kn:"ಜನವರಿ 7 ಈ ವರ್ಷದ ಮೊದಲ ಅಮಾವಾಸ್ಯೆ. ಪುಷ್ಯ ಅಮಾವಾಸ್ಯೆಗೆ ಪಿತೃ ಪಕ್ಷದಷ್ಟೇ ಮಹತ್ವವಿದೆ. ನಿಮ್ಮ ಜಾತಕದಲ್ಲಿ 9ನೇ ಭಾವದಲ್ಲಿ ರಾಹು ಇದ್ದಾನೆ, ಇದು ಪಿತೃ ದೋಷವನ್ನು ಸೂಚಿಸುತ್ತದೆ, ಅದಕ್ಕೆ ಕುಟುಂಬದಲ್ಲಿ ಮತ್ತೆ ಮತ್ತೆ ಅಡೆತಡೆಗಳು ಬರುತ್ತಿವೆ. ಗಯಾಜಿಯಲ್ಲಿ ತ್ರಿಪಿಂಡಿ ಶ್ರಾದ್ಧ ಮಾಡಿದರೆ ಪಿತೃಗಳಿಗೆ ಶಾಂತಿ ಸಿಗುತ್ತದೆ, ಅವರ ಆಶೀರ್ವಾದ ದೊರೆಯುತ್ತದೆ."},
+  p:[
+   {n:"100 Kg Lal Mirch Agni Ahuti Maha Yagya, Bagalamukhi–Pratyangira Kavach Anushthan with 1,25,000 Mool Mantra Jaap",tp:"Maa Pitambara Peetha, Ujjain",v:"1PL2T0uyyl9CZWMhK8U4ANaw6hZfjvZlC",
+    w:{en:"Maa Bagalamukhi stops enemies; Maa Pratyangira sends negativity back. Amavasya night is the strongest for protection.",hi:"माँ बगलामुखी शत्रुओं को रोकती हैं; माँ प्रत्यंगिरा नकारात्मकता को लौटा देती हैं। रक्षा के लिए अमावस्या की रात सबसे प्रबल है।",te:"బగళాముఖి అమ్మ శత్రువులను అడ్డుకుంటుంది; ప్రత్యంగిర అమ్మ చెడు శక్తిని వెనక్కి పంపుతుంది. రక్షణకు అమావాస్య రాత్రి అత్యంత శక్తివంతం.",kn:"ಬಗಳಾಮುಖಿ ತಾಯಿ ಶತ್ರುಗಳನ್ನು ತಡೆಯುತ್ತಾಳೆ; ಪ್ರತ್ಯಂಗಿರಾ ತಾಯಿ ಕೆಟ್ಟ ಶಕ್ತಿಯನ್ನು ಹಿಂದಿರುಗಿಸುತ್ತಾಳೆ. ರಕ್ಷಣೆಗೆ ಅಮಾವಾಸ್ಯೆ ರಾತ್ರಿ ಅತ್ಯಂತ ಶಕ್ತಿಶಾಲಿ."},
+    s:{en:"Enemies, court cases, jealousy, nazar",hi:"शत्रु, कोर्ट केस, जलन, नज़र",te:"శత్రువులు, కోర్టు కేసులు, అసూయ, దిష్టి",kn:"ಶತ್ರುಗಳು, ಕೋರ್ಟ್ ಕೇಸ್, ಅಸೂಯೆ, ದೃಷ್ಟಿ"},
+    b:{en:"Protection shield for the year",hi:"साल भर का रक्षा कवच",te:"సంవత్సరమంతా రక్షా కవచం",kn:"ವರ್ಷವಿಡೀ ರಕ್ಷಾ ಕವಚ"}},
+   {n:"9 Days Kashi Daily Pitru Til Tarpan and Ganga Aarti, Samapan at Gangasagar on Makar Sankranti",tp:"Pishach Mochan Kund and Assi Ghat (Kashi), Ganga Sagar",v:"",
+    w:{en:"Daily tarpan in the user's name for 9 days at Kashi, ending at Gangasagar on Makar Sankranti.",hi:"9 दिन तक काशी में यजमान के नाम से रोज़ तर्पण, मकर संक्रांति पर गंगासागर में समापन।",te:"9 రోజులు కాశీలో భక్తుని పేరున రోజూ తర్పణం, మకర సంక్రాంతికి గంగాసాగర్‌లో ముగింపు.",kn:"9 ದಿನ ಕಾಶಿಯಲ್ಲಿ ಭಕ್ತರ ಹೆಸರಿನಲ್ಲಿ ದಿನವೂ ತರ್ಪಣ, ಮಕರ ಸಂಕ್ರಾಂತಿಯಂದು ಗಂಗಾಸಾಗರದಲ್ಲಿ ಸಮಾಪ್ತಿ."},
+    s:{en:"Pitra Dosh; recent death in the family; family problems again and again",hi:"पितृ दोष; परिवार में हाल में मृत्यु; बार-बार पारिवारिक समस्याएँ",te:"పితృ దోషం; కుటుంబంలో ఇటీవల మరణం; మళ్లీ మళ్లీ కుటుంబ సమస్యలు",kn:"ಪಿತೃ ದೋಷ; ಕುಟುಂಬದಲ್ಲಿ ಇತ್ತೀಚಿನ ಸಾವು; ಮತ್ತೆ ಮತ್ತೆ ಕುಟುಂಬ ಸಮಸ್ಯೆಗಳು"},
+    b:{en:"Peace for ancestors",hi:"पूर्वजों को शांति",te:"పూర్వీకులకు శాంతి",kn:"ಪಿತೃಗಳಿಗೆ ಶಾಂತಿ"}},
+   {n:"Pitru Shanti Gaya Ji Tripindi Shraadh and Kashi Ganga Maha Aarti",tp:"Falgu Nadi Ghat (Gaya Ji), Assi Ghat (Kashi)",v:"1Otlvr8ih-O66BbsvFdUHZ133BPZSkhkL",
+    w:{en:"Gaya Ji is the best place for pind daan. Tripindi Shraddh is for 3 generations of ancestors. A one-day puja.",hi:"पिंडदान के लिए गया जी सबसे श्रेष्ठ स्थान है। त्रिपिंडी श्राद्ध 3 पीढ़ियों के पूर्वजों के लिए होता है। एक दिन की पूजा।",te:"పిండప్రదానానికి గయాజీ అత్యుత్తమ స్థలం. త్రిపిండి శ్రాద్ధం 3 తరాల పూర్వీకుల కోసం. ఒక రోజు పూజ.",kn:"ಪಿಂಡ ಪ್ರದಾನಕ್ಕೆ ಗಯಾಜಿ ಶ್ರೇಷ್ಠ ಸ್ಥಳ. ತ್ರಿಪಿಂಡಿ ಶ್ರಾದ್ಧ 3 ತಲೆಮಾರಿನ ಪಿತೃಗಳಿಗಾಗಿ. ಒಂದು ದಿನದ ಪೂಜೆ."},
+    s:{en:"Pitra Dosh; last rites not done properly; delay in marriage or children",hi:"पितृ दोष; अंतिम संस्कार ठीक से न हुआ हो; विवाह या संतान में देरी",te:"పితృ దోషం; అంత్యక్రియలు సరిగ్గా జరగకపోవడం; పెళ్లి లేదా సంతానం ఆలస్యం",kn:"ಪಿತೃ ದೋಷ; ಅಂತ್ಯಸಂಸ್ಕಾರ ಸರಿಯಾಗಿ ಆಗದಿರುವುದು; ಮದುವೆ ಅಥವಾ ಸಂತಾನ ವಿಳಂಬ"},
+    b:{en:"Peace for ancestors, happy family",hi:"पूर्वजों को शांति, परिवार में सुख",te:"పూర్వీకులకు శాంతి, కుటుంబ సౌఖ్యం",kn:"ಪಿತೃಗಳಿಗೆ ಶಾಂತಿ, ಕುಟುಂಬ ಸುಖ"}}]}
+];
+const IDEA_LABELS = ["1 Jan · New Year's Day","2 Jan · First Saturday + Swati","7 Jan · Pausha Amavasya"];
+
+const CHEAT = [
+ {d:{en:"1 Jan · New Year + Lakshmi's Friday",hi:"1 जनवरी · नया साल + लक्ष्मी जी का शुक्रवार",te:"జనవరి 1 · కొత్త సంవత్సరం + లక్ష్మి శుక్రవారం",kn:"ಜನವರಿ 1 · ಹೊಸ ವರ್ಷ + ಲಕ್ಷ್ಮಿ ಶುಕ್ರವಾರ"},
+  r:[[{en:"Wants wealth",hi:"धन चाहिए",te:"ధనం కావాలి",kn:"ಸಂಪತ್ತು ಬೇಕು"},"3 Day Lakshmi Narayan Puja"],[{en:"Marriage problems",hi:"शादी की समस्या",te:"వివాహ సమస్యలు",kn:"ವಿವಾಹ ಸಮಸ್ಯೆ"},"Baidyanath Mahagathbandhan"],[{en:"Can't save, debt",hi:"बचत नहीं, कर्ज़",te:"పొదుపు లేదు, అప్పులు",kn:"ಉಳಿತಾಯ ಇಲ್ಲ, ಸಾಲ"},"Kuber–Lakshmi–Bhairav Jaap"]],
+  q:{en:"Start 2027 with Maa Lakshmi's blessings on the very first day.",hi:"साल के पहले ही दिन माँ लक्ष्मी के आशीर्वाद से 2027 की शुरुआत कीजिए।",te:"సంవత్సరం మొదటి రోజే మహాలక్ష్మి ఆశీర్వాదంతో 2027ను ప్రారంభించండి.",kn:"ವರ್ಷದ ಮೊದಲ ದಿನವೇ ಮಹಾಲಕ್ಷ್ಮಿಯ ಆಶೀರ್ವಾದದೊಂದಿಗೆ 2027 ಆರಂಭಿಸಿ."}},
+ {d:{en:"2 Jan · First Saturday + Swati (Rahu)",hi:"2 जनवरी · पहला शनिवार + स्वाति (राहु)",te:"జనవరి 2 · మొదటి శనివారం + స్వాతి (రాహు)",kn:"ಜನವರಿ 2 · ಮೊದಲ ಶನಿವಾರ + ಸ್ವಾತಿ (ರಾಹು)"},
+  r:[[{en:"Sade Sati or Dhaiya",hi:"साढ़े साती या ढैया",te:"ఏలినాటి శని లేదా అష్టమ శని",kn:"ಸಾಡೇಸಾತಿ ಅಥವಾ ಅಷ್ಟಮ ಶನಿ"},"Shani Saade Saati Mahapuja"],[{en:"Moon with Shani or Rahu",hi:"चंद्र के साथ शनि या राहु",te:"చంద్రునితో శని లేదా రాహు",kn:"ಚಂದ್ರನ ಜೊತೆ ಶನಿ ಅಥವಾ ರಾಹು"},"Shani–Chandra–Rahu Shanti"],[{en:"Delays, obstacles",hi:"देरी, रुकावटें",te:"ఆలస్యాలు, ఆటంకాలు",kn:"ವಿಳಂಬ, ಅಡೆತಡೆಗಳು"},"Shani–Rahu–Hanuman combo"]],
+  q:{en:"Leave 2026's Shani–Rahu troubles behind. Start 2027 protected.",hi:"2026 की शनि-राहु की परेशानियाँ पीछे छोड़िए। 2027 की सुरक्षित शुरुआत कीजिए।",te:"2026 శని–రాహు బాధలను వదిలేయండి. 2027ను రక్షణతో ప్రారంభించండి.",kn:"2026ರ ಶನಿ–ರಾಹು ತೊಂದರೆಗಳನ್ನು ಬಿಟ್ಟುಬಿಡಿ. 2027ನ್ನು ರಕ್ಷಣೆಯೊಂದಿಗೆ ಆರಂಭಿಸಿ."}},
+ {d:{en:"7 Jan · Pausha Amavasya",hi:"7 जनवरी · पौष अमावस्या",te:"జనవరి 7 · పుష్య అమావాస్య",kn:"ಜನವರಿ 7 · ಪುಷ್ಯ ಅಮಾವಾಸ್ಯೆ"},
+  r:[[{en:"Enemies, nazar",hi:"शत्रु, नज़र",te:"శత్రువులు, దిష్టి",kn:"ಶತ್ರುಗಳು, ದೃಷ್ಟಿ"},"Bagalamukhi–Pratyangira Maha Yagya"],[{en:"Pitra Dosh (9 days)",hi:"पितृ दोष (9 दिन)",te:"పితృ దోషం (9 రోజులు)",kn:"ಪಿತೃ ದೋಷ (9 ದಿನ)"},"9 Days Kashi Tarpan + Gangasagar"],[{en:"Pitra Dosh (1 day)",hi:"पितृ दोष (1 दिन)",te:"పితృ దోషం (1 రోజు)",kn:"ಪಿತೃ ದೋಷ (1 ದಿನ)"},"Gaya Ji Tripindi Shraadh"]],
+  q:{en:"The first Amavasya of the year is the best day this month for your ancestors' peace.",hi:"साल की पहली अमावस्या पूर्वजों की शांति के लिए इस महीने का सबसे अच्छा दिन है।",te:"సంవత్సరంలో మొదటి అమావాస్య మీ పూర్వీకుల శాంతికి ఈ నెలలో ఉత్తమ రోజు.",kn:"ವರ್ಷದ ಮೊದಲ ಅಮಾವಾಸ್ಯೆ ನಿಮ್ಮ ಪಿತೃಗಳ ಶಾಂತಿಗೆ ಈ ತಿಂಗಳ ಉತ್ತಮ ದಿನ."}}
+];
+
+const QUIZ = [
+ {q:{en:"The user has Moon with Shani, overthinks and sleeps poorly. Which puja on 2 Jan?",hi:"यूज़र की कुंडली में चंद्र के साथ शनि है, वह ज़्यादा सोचता है और नींद कम है। 2 जनवरी को कौन सी पूजा?",te:"యూజర్ జాతకంలో చంద్రునితో శని ఉంది, అతిగా ఆలోచిస్తారు, నిద్ర తక్కువ. జనవరి 2న ఏ పూజ?",kn:"ಯೂಸರ್ ಜಾತಕದಲ್ಲಿ ಚಂದ್ರನ ಜೊತೆ ಶನಿ ಇದೆ, ಅತಿಯಾಗಿ ಯೋಚಿಸುತ್ತಾರೆ, ನಿದ್ರೆ ಕಡಿಮೆ. ಜನವರಿ 2ರಂದು ಯಾವ ಪೂಜೆ?"},
+  o:["Baidyanath Mahagathbandhan Pujan","Shani–Chandra–Rahu Shanti","Gaya Ji Tripindi Shraadh","3 Day Lakshmi Narayan Puja"],a:1},
+ {q:{en:"A husband and wife fight often. Which puja on 1 Jan?",hi:"पति-पत्नी में अक्सर झगड़े होते हैं। 1 जनवरी को कौन सी पूजा?",te:"భార్యాభర్తల మధ్య తరచూ గొడవలు. జనవరి 1న ఏ పూజ?",kn:"ಗಂಡ-ಹೆಂಡತಿಯ ನಡುವೆ ಆಗಾಗ ಜಗಳ. ಜನವರಿ 1ರಂದು ಯಾವ ಪೂಜೆ?"},
+  o:["Baidyanath Mahagathbandhan Pujan","Bagalamukhi–Pratyangira Maha Yagya","Shani Saade Saati Mahapuja","Kuber–Lakshmi–Bhairav Jaap"],a:0},
+ {q:{en:"The user has Pitra Dosh and wants a one-day puja on 7 Jan. Which one?",hi:"यूज़र को पितृ दोष है और 7 जनवरी को एक दिन की पूजा चाहिए। कौन सी?",te:"యూజర్‌కు పితృ దోషం ఉంది, జనవరి 7న ఒక రోజు పూజ కావాలి. ఏది?",kn:"ಯೂಸರ್‌ಗೆ ಪಿತೃ ದೋಷ ಇದೆ, ಜನವರಿ 7ರಂದು ಒಂದು ದಿನದ ಪೂಜೆ ಬೇಕು. ಯಾವುದು?"},
+  o:["9 Days Kashi Tarpan + Gangasagar","Gaya Ji Tripindi Shraadh","Shani–Rahu–Hanuman combo","3 Day Lakshmi Narayan Puja"],a:1}
+];
+
+// ---- state ----
+let lang = "en"; try { lang = localStorage.getItem("astroLang") || "en"; } catch(_){}
+const st = { name:"", opened:new Set(), quiz:null, ideas:0, seen:new Set(), helpDone:false, issueMsg:"" };
+const T = k => (UI[lang] && UI[lang][k]) ?? UI.en[k];
+const L = o => (o && (o[lang] ?? o.en)) ?? "";
+const SEC = ["s1","s2","s3","s4","s5"];
+let cur = 0;
+
+// ---- rendering (re-run on language change; keeps typed text) ----
+function keepVals(){ const v={}; document.querySelectorAll("#days textarea, #quiz input:checked").forEach(e=>{ v[e.id] = e.type==="radio" ? true : e.value; }); return v; }
+function renderAll(){
+  micStop(); mic.active=null; mic.btn=null;
+  const kept = keepVals();
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-t]").forEach(e => e.textContent = T(e.dataset.t));
+  document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang===lang));
+  $("aname").placeholder = T("nameP"); $("idesc").placeholder = T("descP"); $("isugg").placeholder = T("sugP");
+  const sevSel=$("isev"), sv=sevSel.value; sevSel.innerHTML = T("sev").map((s,i)=>`<option value="${SEV_EN[i]}">${esc(s)}</option>`).join(""); sevSel.value = sv;
+  const catSel=$("icat"), cv=catSel.value; catSel.innerHTML = `<option value="">${esc(T("catChoose"))}</option>` + T("cats").map((c,i)=>`<option value="${esc(CAT_EN[i])}">${esc(c)}</option>`).join(""); catSel.value = cv;
+  showHello();
+  const openNow = new Set([...document.querySelectorAll(".day[open]")].map(d=>+d.dataset.i));
+  $("days").innerHTML = DAYS.map((d,i)=>`
+<details class="day" data-i="${i}"${openNow.has(i)?" open":""}>
+ <summary><div class="date"><b>${d.d}</b><span>${esc(L(d.m))}</span></div><div><h3>${esc(L(d.t))}</h3><div class="tapme">${st.opened.has(i)?`<span class="seen">${esc(T("seenL"))}</span>`:esc(T("tap"))}</div></div><span class="chev">›</span></summary>
+ <div class="why"><b>${esc(T("whyDay"))}</b> ${esc(L(d.why))}</div>
+ <div class="pujas">${d.p.map(p=>`
+  <div class="puja"><h4>${esc(p.n)}</h4><div class="temple">📍 ${esc(p.tp)}</div>
+   ${p.v?`<a class="vid" href="${V(p.v)}" target="_blank" rel="noopener">${esc(T("watch"))}</a>`:`<span class="vid none">${esc(T("soon"))}</span>`}
+   <div class="facts">
+    <div class="fact"><i>🔮</i><div><b>${esc(T("wW"))}</b><p>${esc(L(p.w))}</p></div></div>
+    <div class="fact"><i>👤</i><div><b>${esc(T("wS"))}</b><p>${esc(L(p.s))}</p></div></div>
+    <div class="fact"><i>🌼</i><div><b>${esc(T("wB"))}</b><p><strong>${esc(L(p.b))}</strong></p></div></div>
+   </div></div>`).join("")}</div>
+ <div class="myidea">
+  <h4>${esc(T("ideaT"))}</h4>
+  <label for="who${i}">${esc(T("ideaQ1"))}</label>
+  <p class="hint">${esc(L(d.hint))}</p>
+  <p class="michint"><span class="hm">${esc(T("micHint"))}</span><span class="ht">${esc(T("typeHint"))}</span></p>
+  <button type="button" class="mic" data-for="who${i}">${esc(T("mic"))}</button>
+  <textarea id="who${i}" placeholder="${esc(T("ideaP1"))}"></textarea>
+  <label for="how${i}">${esc(T("ideaQ2"))}</label>
+  <div class="ex"><b>${esc(T("exL"))}</b> ${esc(L(d.ex))}</div>
+  <p class="michint"><span class="hm">${esc(T("micHint"))}</span><span class="ht">${esc(T("typeHint"))}</span></p>
+  <button type="button" class="mic" data-for="how${i}">${esc(T("mic"))}</button>
+  <textarea id="how${i}" placeholder="${esc(T("ideaP2"))}"></textarea>
+  <div style="margin-top:10px"><button type="button" class="saveIdea" data-d="${i}">${esc(T("save"))}</button></div>
+  <div class="ok" id="ideaOk${i}"></div>
+ </div>
+</details>`).join("");
+  $("cheat").innerHTML = CHEAT.map(c=>`<div class="crow"><h3>${esc(L(c.d))}</h3><ul>${c.r.map(r=>`<li>${esc(T("ifHas"))} ${esc(L(r[0]))}: <b>${esc(r[1])}</b></li>`).join("")}</ul><q>${esc(T("sayThis"))} ${esc(L(c.q))}</q></div>`).join("");
+  $("quiz").innerHTML = QUIZ.map((x,i)=>`<div class="q"><p>${i+1}. ${esc(L(x.q))}</p>${x.o.map((o,j)=>`<label class="opt" id="o${i}_${j}"><input type="radio" name="q${i}" id="q${i}_${j}" value="${j}"${st.quiz?" disabled":""}> <span>${esc(o)}</span></label>`).join("")}</div>`).join("");
+  Object.entries(kept).forEach(([id,v])=>{ const e=$(id); if(!e) return; if(v===true) e.checked=true; else e.value=v; });
+  if (st.quiz) { showQuizResult(); $("quizBtn").disabled = true; $("quizBtn").textContent = T("submitted"); }
+  if (st.issueMsg) { const o=$("issueOk"); o.style.display="block"; o.textContent = T(st.issueMsg); }
+  bindDays(); checkDays(); progress();
+}
+function bindDays(){
+  document.querySelectorAll(".day").forEach(d => d.addEventListener("toggle", () => {
+    if (!d.open) return; const i=+d.dataset.i; if (st.opened.has(i)) return;
+    st.opened.add(i); d.querySelector(".tapme").innerHTML = `<span class="seen">${esc(T("seenL"))}</span>`;
+    checkDays(); if (st.name) save({ opened:[...st.opened] });
+  }));
+  document.querySelectorAll(".saveIdea").forEach(btn=>btn.addEventListener("click", async ()=>{
+    const i=+btn.dataset.d, who=$("who"+i).value.trim(), how=$("how"+i).value.trim(), o=$("ideaOk"+i);
+    o.style.display="block";
+    if (!who && !how) { o.textContent=T("writeFirst"); return; }
+    let prev = {};
+    if (dbReady) { try { const s2=await db.doc("responses/"+uid).get(); prev=(s2.exists && s2.data().ideas)||{}; } catch(_){} }
+    const ideas = Object.assign({}, prev, { [IDEA_LABELS[i]]: { who, how, lang, at:new Date().toISOString() } });
+    const ok = await save({ ideas });
+    if (ok) st.ideas = Object.keys(ideas).length;
+    o.textContent = ok ? T("saved") : T("saveFail");
+  }));
+}
+function checkDays(){ $("daysDone").textContent = st.opened.size===3 ? T("daysDone") : T("daysOpen").replace("{n}", st.opened.size); progress(); }
+
+// ---- progress + navigation ----
+const doneStep = i => i===0 ? !!st.name : i===1 ? st.opened.size===3 : i===3 ? !!st.quiz : i===4 ? st.helpDone : st.seen.has(SEC[i]);
+function progress(){
+  let units=0; SEC.forEach((_,i)=>{ units += i===1 ? st.opened.size/3 : (doneStep(i)?1:0); });
+  const pct = Math.round(units/5*100);
+  $("progwrap").setAttribute("aria-valuenow", pct);
+  $("dots").innerHTML = SEC.map((_,i)=>`<i class="${i===cur?"now":doneStep(i)?"on":""}"></i>`).join("");
+  $("progtxt").textContent = pct===100 ? T("done") : `${T("step").replace("{c}", cur+1)} · ${pct}%`;
+  $("backBtn").textContent = T("back"); $("backBtn").disabled = cur===0;
+  $("nextBtn").textContent = cur===0 ? T("start") : cur===SEC.length-1 ? T("finish") : T("next");
+}
+function go(i){
+  if (i<0 || i>=SEC.length) return;
+  if (i>cur) st.seen.add(SEC[cur]);
+  cur=i; SEC.forEach((id,j)=>$(id).classList.toggle("off", j!==i));
+  window.scrollTo({top: i===0 ? 0 : document.querySelector("main").offsetTop - 8, behavior:"smooth"});
+  progress();
+}
+function blocked(k){ const n=$("stepNote"); n.textContent=T(k); n.style.display="block"; clearTimeout(blocked.t); blocked.t=setTimeout(()=>n.style.display="none",3500); }
+$("backBtn").addEventListener("click",()=>go(cur-1));
+$("nextBtn").addEventListener("click",()=>{
+  if (cur===0) { const n=$("aname").value.trim(); if(!n) return blocked("blkName"); if(!$("attend").checked) return blocked("blkAtt"); if(st.name!==n) startSession(n,true); return go(1); }
+  if (cur===1 && st.opened.size<3) return blocked("blkDays");
+  if (cur===3 && !st.quiz) return blocked("blkQuiz");
+  if (cur===SEC.length-1) { st.helpDone=true; progress(); if(!st.issueMsg){ st.issueMsg="finishMsg"; const o=$("issueOk"); o.style.display="block"; o.textContent=T("finishMsg"); } if (st.name) save({ completedAt:new Date().toISOString() }).then(submitForm); celebrate(); return; }
+  go(cur+1);
+});
+$("whoForm").addEventListener("submit", e=>{ e.preventDefault(); $("nextBtn").click(); });
+$("attend").addEventListener("change", ()=>{
+  const n=$("aname").value.trim();
+  if ($("attend").checked && !n) { $("attend").checked=false; blocked("blkName"); return; }
+  if ($("attend").checked && st.name!==n) startSession(n, true); else showHello();
+});
+$("aname").addEventListener("input", ()=>{ if ($("attend").checked) showHello(); });
+document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>{ lang=b.dataset.lang; try{localStorage.setItem("astroLang",lang);}catch(_){} renderAll(); if (st.name) save({ lang }); }));
+
+// ---- saving: kept on this phone, and sent to the Google Form on Send ----
+// To collect responses, paste your Google Form's link and entry IDs below.
+const FORM = { action: "", fields: { name:"", lang:"", quiz:"", ideas:"", issue:"", suggestion:"", status:"" } };
+let dbReady=false;
+let rec = {}; try { rec = JSON.parse(localStorage.getItem("astroRec")||"{}"); } catch(_){}
+async function save(patch){
+  if (patch.ideas) patch.ideas = Object.assign({}, rec.ideas||{}, patch.ideas);
+  if (patch.issues) patch.issues = (rec.issues||[]).concat(patch.issues.slice(-1));
+  rec = Object.assign({}, rec, patch, { updatedAt:new Date().toISOString() });
+  try { localStorage.setItem("astroRec", JSON.stringify(rec)); } catch(_){}
+  return true;
+}
+function submitForm(){
+  if (!FORM.action || !FORM.action.startsWith("https://docs.google.com/forms/")) return;
+  const f=FORM.fields, fd=new FormData(), put=(k,v)=>{ if (f[k]) fd.append(f[k], v||""); };
+  const ideas = Object.entries(rec.ideas||{}).map(([d,x])=>`${d}: WHO: ${x.who||"-"} | SAY: ${x.how||"-"}`).join("\n");
+  const last = (rec.issues||[]).slice(-1)[0] || {};
+  put("name", rec.name); put("lang", rec.lang||lang);
+  put("quiz", rec.quiz ? rec.quiz.score+" / "+rec.quiz.total : "not taken");
+  put("ideas", ideas);
+  put("issue", last.noIssue ? "No problem" : [last.severity,last.category,last.issue].filter(Boolean).join(" | "));
+  put("suggestion", last.suggestion);
+  put("status", `Attendance: ${rec.attendance?"yes":"no"} · Days opened: ${(rec.opened||[]).length}/3 · Welcome video watched: ${rec.welcomeWatched?"yes":"no"}`);
+  fetch(FORM.action, { method:"POST", mode:"no-cors", body:fd }).catch(()=>{});
+}
+function showHello(){ const h=$("hello"), n=$("aname").value.trim(); if ($("attend").checked && n) { h.style.display="block"; h.textContent=T("hello").replace("{n}", n); } else h.style.display="none"; }
+function startSession(name, persist){
+  st.name=name; showHello();
+  progress();
+  if (persist) save({ name, lang, attendance:true, attendanceAt:new Date().toISOString(), startedAt:new Date().toISOString() });
+}
+
+// ---- quiz ----
+function showQuizResult(){
+  const ans=st.quiz.answers;
+  QUIZ.forEach((x,i)=>x.o.forEach((_,j)=>{ const el=$(`o${i}_${j}`); el.classList.remove("right","wrong"); if(j===x.a) el.classList.add("right"); else if(j===ans[i]) el.classList.add("wrong"); const inp=$(`q${i}_${j}`); inp.checked = j===ans[i]; inp.disabled=true; }));
+  const sc=st.quiz.score, s=$("score"); s.style.display="block";
+  s.innerHTML = `<b>${sc} / ${QUIZ.length}</b> &nbsp; ${esc(sc===QUIZ.length?T("sGood"):sc>=2?T("sOk"):T("sLow"))}`;
+}
+$("quizForm").addEventListener("submit", async e=>{
+  e.preventDefault(); if (st.quiz) return;
+  const ans=QUIZ.map((x,i)=>{ const c=document.querySelector(`input[name=q${i}]:checked`); return c?+c.value:null; });
+  if (ans.includes(null)) { const s=$("score"); s.style.display="block"; s.textContent=T("answerAll"); return; }
+  const sc=ans.filter((a,i)=>a===QUIZ[i].a).length;
+  st.quiz={ score:sc, total:QUIZ.length, answers:ans, at:new Date().toISOString() };
+  showQuizResult(); $("quizBtn").disabled=true; $("quizBtn").textContent=T("submitted"); progress();
+  await save({ quiz:st.quiz });
+});
+
+// ---- issues ----
+$("noiss").addEventListener("change", ()=>{ $("issueFields").classList.toggle("off", $("noiss").checked); });
+$("issueForm").addEventListener("submit", async e=>{
+  e.preventDefault();
+  const none=$("noiss").checked, sev=$("isev").value, cat=$("icat").value, desc=none?"":$("idesc").value.trim(), sug=$("isugg").value.trim(), o=$("issueOk");
+  if (!none && !desc && !sug) { o.style.display="block"; o.textContent=T("needFill"); return; }
+  if (!none && desc && (!sev || !cat)) { o.style.display="block"; o.textContent=T("needSevCat"); return; }
+  let prev=[];
+  if (dbReady) { try { const s2=await db.doc("responses/"+uid).get(); prev=(s2.exists && s2.data().issues)||[]; } catch(_){} }
+  const item = none ? { noIssue:true, suggestion:sug, lang, at:new Date().toISOString() } : { severity:sev, category:cat, issue:desc, suggestion:sug, lang, at:new Date().toISOString() };
+  const ok = await save({ issues:[...prev, item], completedAt:new Date().toISOString(), noIssue: none || undefined });
+  st.issueMsg = "sent"; o.style.display="block"; o.textContent=T(st.issueMsg);
+  $("issueForm").reset(); $("issueFields").classList.remove("off");
+  st.helpDone=true; progress(); submitForm(); celebrate();
+});
+function celebrate(){
+  const c=$("celebrate"); c.querySelectorAll(".fly").forEach(n=>n.remove());
+  const B=["🎈","🎈","🎉","🎊"], F=["🎉","🎊","✨","🥳","🎆","🎇"];
+  const add=(cls,arr,n)=>{ for(let i=0;i<n;i++){ const el=document.createElement("span"); el.className="fly "+cls; el.textContent=arr[i%arr.length];
+    el.style.left=(Math.random()*100)+"vw"; el.style.fontSize=(26+Math.random()*26)+"px";
+    el.style.setProperty("--dx",((Math.random()-.5)*120)+"px"); el.style.setProperty("--r",((Math.random()-.5)*90)+"deg");
+    el.style.animationDuration=(5+Math.random()*5)+"s"; el.style.animationDelay=(-Math.random()*6)+"s"; c.appendChild(el);} };
+  add("bal",B,16); add("flw",F,26);
+  c.classList.add("on"); $("celebClose").focus();
+}
+$("celebClose").addEventListener("click", ()=>{ $("celebrate").classList.remove("on"); });
+
+// ---- voice to text (browser speech recognition, where the phone supports it) ----
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+const mic = { r:null, active:null, btn:null, base:"" };
+const LANGCODE = { en:"en-IN", hi:"hi-IN", te:"te-IN", kn:"kn-IN" };
+if (SR) document.body.classList.add("hasmic");
+function micLabels(listening){ document.querySelectorAll(".mic").forEach(x=>{ const on = listening && x===mic.btn; x.classList.toggle("rec", on); x.textContent = on ? T("stop") : T("mic"); }); }
+function micStop(){ try { mic.r && mic.r.stop(); } catch(_){} }
+document.addEventListener("click", e=>{
+  const b = e.target.closest(".mic"); if (!b || !SR) return;
+  const ta = $(b.dataset.for); if (!ta) return;
+  if (mic.active === ta) { micStop(); return; }
+  micStop();
+  mic.active = ta; mic.btn = b; mic.base = ta.value ? ta.value.replace(/\s*$/," ") : "";
+  const r = new SR(); mic.r = r; r.lang = LANGCODE[lang] || "en-IN"; r.interimResults = true; r.continuous = true;
+  r.onresult = ev => { let fin="", inter=""; for (let i=ev.resultIndex;i<ev.results.length;i++){ const t=ev.results[i][0].transcript; if (ev.results[i].isFinal) fin+=t; else inter+=t; } if (fin) mic.base += fin.trim()+" "; if (mic.active===ta) ta.value = mic.base + inter; };
+  r.onend = () => { if (mic.r===r) { micLabels(false); mic.active=null; mic.btn=null; mic.r=null; } };
+  r.onerror = () => { if (mic.r===r) { micLabels(false); mic.active=null; mic.btn=null; mic.r=null; } };
+  try { r.start(); micLabels(true); } catch(_) { micLabels(false); mic.active=null; mic.btn=null; }
+});
+
+$("introVid").addEventListener("contextmenu", e=>e.preventDefault());
+$("introVid").addEventListener("ended", ()=>{ $("endCard").hidden=false; if (st.name) save({ welcomeWatched:true }); });
+$("introVid").addEventListener("play", ()=>{ $("endCard").hidden=true; });
+$("endReplay").addEventListener("click", ()=>{ const v=$("introVid"); v.currentTime=0; v.play().catch(()=>{}); });
+$("endNext").addEventListener("click", ()=>{ $("nextBtn").click(); if (cur===0) $("aname").scrollIntoView({behavior:"smooth",block:"center"}); });
+$("introVid").addEventListener("play", ()=>{ if (st.name) save({ welcomePlayed:true }); }, {once:true});
+
+// ---- boot ----
+if (rec.lang && UI[rec.lang]) lang = rec.lang;
+if (rec.name) { st.name = rec.name; }
+(rec.opened||[]).forEach(i=>st.opened.add(i));
+if (rec.quiz) st.quiz = rec.quiz;
+renderAll();
+if (rec.name) { $("aname").value = rec.name; $("attend").checked = !!rec.attendance; showHello(); }
+if (rec.ideas) IDEA_LABELS.forEach((l,i)=>{ const x=rec.ideas[l]; if(x){ $("who"+i).value=x.who||""; $("how"+i).value=x.how||""; } });
+go(0);
+}
+</script>
+
+</body>
+</html>
